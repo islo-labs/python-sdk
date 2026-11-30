@@ -2,6 +2,8 @@
 
 from islo.types import (
     ErrorResponse,
+    EventTriggerSectionInput,
+    EventTriggerSectionOutput,
     SandboxResponse,
     SandboxSpec,
 )
@@ -53,3 +55,12 @@ class TestSandboxResponse:
         assert sandbox.status == "running"
         assert sandbox.spec.vcpus == 2
         assert sandbox.created_at == "2026-05-28T00:00:00Z"
+
+
+def test_platform_event_selectors_roundtrip():
+    trigger = EventTriggerSectionInput(event="islo.job_run.finished", selector={"jobs": ["ci"]})
+    encoded = trigger.model_dump(mode="json", exclude_none=True)
+    assert encoded == {"event": "islo.job_run.finished", "selector": {"jobs": ["ci"]}}
+    assert EventTriggerSectionOutput.model_validate(encoded).selector == {"jobs": ["ci"]}
+    legacy = EventTriggerSectionInput(event="islo.line_run.finished", lines=["ci"])
+    assert legacy.model_dump(exclude_none=True)["lines"] == ["ci"]
