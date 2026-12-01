@@ -7,8 +7,8 @@ import pydantic
 from ..core.pydantic_utilities import UniversalBaseModel
 from .control_plane_git_source import ControlPlaneGitSource
 from .lifecycle_policy import LifecyclePolicy
+from .manifest_source_value import ManifestSourceValue
 from .template_response_init import TemplateResponseInit
-from .template_response_manifest_sources_item_value import TemplateResponseManifestSourcesItemValue
 from .template_response_platform import TemplateResponsePlatform
 
 
@@ -20,7 +20,7 @@ class TemplateResponse(UniversalBaseModel):
     gateway_profile_name: typing.Optional[str] = None
     init: typing.Optional[TemplateResponseInit] = None
     lifecycle: typing.Optional[LifecyclePolicy] = None
-    manifest_sources: typing.Optional[typing.List[typing.Dict[str, TemplateResponseManifestSourcesItemValue]]] = None
+    manifest_sources: typing.Optional[typing.List[typing.Dict[str, ManifestSourceValue]]] = None
     memory_mb: typing.Optional[int] = None
     name: str
     platform: typing.Optional[TemplateResponsePlatform] = None
