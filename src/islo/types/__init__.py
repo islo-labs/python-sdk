@@ -903,7 +903,6 @@ if typing.TYPE_CHECKING:
     from .snapshot_response import SnapshotResponse
     from .snapshot_result import SnapshotResult
     from .snapshot_step_action import SnapshotStepAction
-    from .src_agents_schemas_agent_session_response import SrcAgentsSchemasAgentSessionResponse
     from .src_lines_schemas_runs_trigger_summary import SrcLinesSchemasRunsTriggerSummary
     from .src_schemas_trigger_summary_trigger_summary import SrcSchemasTriggerSummaryTriggerSummary
     from .stage_failure_binding import StageFailureBinding
@@ -1897,7 +1896,6 @@ _dynamic_imports: typing.Dict[str, str] = {
     "SnapshotResponse": ".snapshot_response",
     "SnapshotResult": ".snapshot_result",
     "SnapshotStepAction": ".snapshot_step_action",
-    "SrcAgentsSchemasAgentSessionResponse": ".src_agents_schemas_agent_session_response",
     "SrcLinesSchemasRunsTriggerSummary": ".src_lines_schemas_runs_trigger_summary",
     "SrcSchemasTriggerSummaryTriggerSummary": ".src_schemas_trigger_summary_trigger_summary",
     "StageFailureBinding": ".stage_failure_binding",
@@ -2900,7 +2898,6 @@ __all__ = [
     "SnapshotResponse",
     "SnapshotResult",
     "SnapshotStepAction",
-    "SrcAgentsSchemasAgentSessionResponse",
     "SrcLinesSchemasRunsTriggerSummary",
     "SrcSchemasTriggerSummaryTriggerSummary",
     "StageFailureBinding",
