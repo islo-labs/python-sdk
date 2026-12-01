@@ -773,7 +773,6 @@ if typing.TYPE_CHECKING:
     from .machine_response import MachineResponse
     from .machine_response_capabilities_item import MachineResponseCapabilitiesItem
     from .machine_response_level import MachineResponseLevel
-    from .machine_response_manifest_sources_item_value import MachineResponseManifestSourcesItemValue
     from .machine_response_platform import MachineResponsePlatform
     from .machine_response_status import MachineResponseStatus
     from .machine_schedule import MachineSchedule
@@ -783,6 +782,7 @@ if typing.TYPE_CHECKING:
     from .manager_message_item import ManagerMessageItem
     from .manager_recipient import ManagerRecipient
     from .manager_turn_summary import ManagerTurnSummary
+    from .manifest_source_value import ManifestSourceValue
     from .manual_trigger_section import ManualTriggerSection
     from .mapping_part import MappingPart, MappingPart_Literal, MappingPart_Source
     from .mapping_part_literal import MappingPartLiteral
@@ -975,7 +975,6 @@ if typing.TYPE_CHECKING:
         TemplateResponseInit_Full,
         TemplateResponseInit_Minimal,
     )
-    from .template_response_manifest_sources_item_value import TemplateResponseManifestSourcesItemValue
     from .template_response_platform import TemplateResponsePlatform
     from .tenant_agent_conversation_response import TenantAgentConversationResponse
     from .tenant_chat_runtime import TenantChatRuntime
@@ -1765,7 +1764,6 @@ _dynamic_imports: typing.Dict[str, str] = {
     "MachineResponse": ".machine_response",
     "MachineResponseCapabilitiesItem": ".machine_response_capabilities_item",
     "MachineResponseLevel": ".machine_response_level",
-    "MachineResponseManifestSourcesItemValue": ".machine_response_manifest_sources_item_value",
     "MachineResponsePlatform": ".machine_response_platform",
     "MachineResponseStatus": ".machine_response_status",
     "MachineSchedule": ".machine_schedule",
@@ -1775,6 +1773,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ManagerMessageItem": ".manager_message_item",
     "ManagerRecipient": ".manager_recipient",
     "ManagerTurnSummary": ".manager_turn_summary",
+    "ManifestSourceValue": ".manifest_source_value",
     "ManualTriggerSection": ".manual_trigger_section",
     "MappingPart": ".mapping_part",
     "MappingPartLiteral": ".mapping_part_literal",
@@ -1956,7 +1955,6 @@ _dynamic_imports: typing.Dict[str, str] = {
     "TemplateResponseInit_Custom": ".template_response_init",
     "TemplateResponseInit_Full": ".template_response_init",
     "TemplateResponseInit_Minimal": ".template_response_init",
-    "TemplateResponseManifestSourcesItemValue": ".template_response_manifest_sources_item_value",
     "TemplateResponsePlatform": ".template_response_platform",
     "TenantAgentConversationResponse": ".tenant_agent_conversation_response",
     "TenantChatRuntime": ".tenant_chat_runtime",
@@ -2767,7 +2765,6 @@ __all__ = [
     "MachineResponse",
     "MachineResponseCapabilitiesItem",
     "MachineResponseLevel",
-    "MachineResponseManifestSourcesItemValue",
     "MachineResponsePlatform",
     "MachineResponseStatus",
     "MachineSchedule",
@@ -2777,6 +2774,7 @@ __all__ = [
     "ManagerMessageItem",
     "ManagerRecipient",
     "ManagerTurnSummary",
+    "ManifestSourceValue",
     "ManualTriggerSection",
     "MappingPart",
     "MappingPartLiteral",
@@ -2958,7 +2956,6 @@ __all__ = [
     "TemplateResponseInit_Custom",
     "TemplateResponseInit_Full",
     "TemplateResponseInit_Minimal",
-    "TemplateResponseManifestSourcesItemValue",
     "TemplateResponsePlatform",
     "TenantAgentConversationResponse",
     "TenantChatRuntime",

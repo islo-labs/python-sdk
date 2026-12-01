@@ -2,4 +2,4 @@
 
 import typing
 
-TemplateResponseManifestSourcesItemValue = typing.Union[str, int, bool]
+ManifestSourceValue = typing.Union[str, int, bool]

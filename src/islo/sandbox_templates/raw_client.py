@@ -15,12 +15,11 @@ from ..errors.unprocessable_entity_error import UnprocessableEntityError
 from ..types.control_plane_git_source import ControlPlaneGitSource
 from ..types.lifecycle_policy import LifecyclePolicy
 from ..types.list_page_template_list_item import ListPageTemplateListItem
+from ..types.manifest_source_value import ManifestSourceValue
 from ..types.template_response import TemplateResponse
 from .types.template_create_init import TemplateCreateInit
-from .types.template_create_manifest_sources_item_value import TemplateCreateManifestSourcesItemValue
 from .types.template_create_platform import TemplateCreatePlatform
 from .types.template_update_init import TemplateUpdateInit
-from .types.template_update_manifest_sources_item_value import TemplateUpdateManifestSourcesItemValue
 from .types.template_update_platform import TemplateUpdatePlatform
 from pydantic import ValidationError
 
@@ -103,9 +102,7 @@ class RawSandboxTemplatesClient:
         gateway_profile_name: typing.Optional[str] = OMIT,
         init: typing.Optional[TemplateCreateInit] = OMIT,
         lifecycle: typing.Optional[LifecyclePolicy] = OMIT,
-        manifest_sources: typing.Optional[
-            typing.Sequence[typing.Dict[str, TemplateCreateManifestSourcesItemValue]]
-        ] = OMIT,
+        manifest_sources: typing.Optional[typing.Sequence[typing.Dict[str, ManifestSourceValue]]] = OMIT,
         memory_mb: typing.Optional[int] = OMIT,
         platform: typing.Optional[TemplateCreatePlatform] = OMIT,
         snapshot_name: typing.Optional[str] = OMIT,
@@ -128,7 +125,7 @@ class RawSandboxTemplatesClient:
 
         lifecycle : typing.Optional[LifecyclePolicy]
 
-        manifest_sources : typing.Optional[typing.Sequence[typing.Dict[str, TemplateCreateManifestSourcesItemValue]]]
+        manifest_sources : typing.Optional[typing.Sequence[typing.Dict[str, ManifestSourceValue]]]
 
         memory_mb : typing.Optional[int]
 
@@ -164,9 +161,7 @@ class RawSandboxTemplatesClient:
                 ),
                 "manifest_sources": convert_and_respect_annotation_metadata(
                     object_=manifest_sources,
-                    annotation=typing.Optional[
-                        typing.Sequence[typing.Dict[str, TemplateCreateManifestSourcesItemValue]]
-                    ],
+                    annotation=typing.Optional[typing.Sequence[typing.Dict[str, ManifestSourceValue]]],
                     direction="write",
                 ),
                 "memory_mb": memory_mb,
@@ -321,9 +316,7 @@ class RawSandboxTemplatesClient:
         gateway_profile_name: typing.Optional[str] = OMIT,
         init: typing.Optional[TemplateUpdateInit] = OMIT,
         lifecycle: typing.Optional[LifecyclePolicy] = OMIT,
-        manifest_sources: typing.Optional[
-            typing.Sequence[typing.Dict[str, TemplateUpdateManifestSourcesItemValue]]
-        ] = OMIT,
+        manifest_sources: typing.Optional[typing.Sequence[typing.Dict[str, ManifestSourceValue]]] = OMIT,
         memory_mb: typing.Optional[int] = OMIT,
         platform: typing.Optional[TemplateUpdatePlatform] = OMIT,
         snapshot_name: typing.Optional[str] = OMIT,
@@ -346,7 +339,7 @@ class RawSandboxTemplatesClient:
 
         lifecycle : typing.Optional[LifecyclePolicy]
 
-        manifest_sources : typing.Optional[typing.Sequence[typing.Dict[str, TemplateUpdateManifestSourcesItemValue]]]
+        manifest_sources : typing.Optional[typing.Sequence[typing.Dict[str, ManifestSourceValue]]]
 
         memory_mb : typing.Optional[int]
 
@@ -382,9 +375,7 @@ class RawSandboxTemplatesClient:
                 ),
                 "manifest_sources": convert_and_respect_annotation_metadata(
                     object_=manifest_sources,
-                    annotation=typing.Optional[
-                        typing.Sequence[typing.Dict[str, TemplateUpdateManifestSourcesItemValue]]
-                    ],
+                    annotation=typing.Optional[typing.Sequence[typing.Dict[str, ManifestSourceValue]]],
                     direction="write",
                 ),
                 "memory_mb": memory_mb,
@@ -563,9 +554,7 @@ class AsyncRawSandboxTemplatesClient:
         gateway_profile_name: typing.Optional[str] = OMIT,
         init: typing.Optional[TemplateCreateInit] = OMIT,
         lifecycle: typing.Optional[LifecyclePolicy] = OMIT,
-        manifest_sources: typing.Optional[
-            typing.Sequence[typing.Dict[str, TemplateCreateManifestSourcesItemValue]]
-        ] = OMIT,
+        manifest_sources: typing.Optional[typing.Sequence[typing.Dict[str, ManifestSourceValue]]] = OMIT,
         memory_mb: typing.Optional[int] = OMIT,
         platform: typing.Optional[TemplateCreatePlatform] = OMIT,
         snapshot_name: typing.Optional[str] = OMIT,
@@ -588,7 +577,7 @@ class AsyncRawSandboxTemplatesClient:
 
         lifecycle : typing.Optional[LifecyclePolicy]
 
-        manifest_sources : typing.Optional[typing.Sequence[typing.Dict[str, TemplateCreateManifestSourcesItemValue]]]
+        manifest_sources : typing.Optional[typing.Sequence[typing.Dict[str, ManifestSourceValue]]]
 
         memory_mb : typing.Optional[int]
 
@@ -624,9 +613,7 @@ class AsyncRawSandboxTemplatesClient:
                 ),
                 "manifest_sources": convert_and_respect_annotation_metadata(
                     object_=manifest_sources,
-                    annotation=typing.Optional[
-                        typing.Sequence[typing.Dict[str, TemplateCreateManifestSourcesItemValue]]
-                    ],
+                    annotation=typing.Optional[typing.Sequence[typing.Dict[str, ManifestSourceValue]]],
                     direction="write",
                 ),
                 "memory_mb": memory_mb,
@@ -781,9 +768,7 @@ class AsyncRawSandboxTemplatesClient:
         gateway_profile_name: typing.Optional[str] = OMIT,
         init: typing.Optional[TemplateUpdateInit] = OMIT,
         lifecycle: typing.Optional[LifecyclePolicy] = OMIT,
-        manifest_sources: typing.Optional[
-            typing.Sequence[typing.Dict[str, TemplateUpdateManifestSourcesItemValue]]
-        ] = OMIT,
+        manifest_sources: typing.Optional[typing.Sequence[typing.Dict[str, ManifestSourceValue]]] = OMIT,
         memory_mb: typing.Optional[int] = OMIT,
         platform: typing.Optional[TemplateUpdatePlatform] = OMIT,
         snapshot_name: typing.Optional[str] = OMIT,
@@ -806,7 +791,7 @@ class AsyncRawSandboxTemplatesClient:
 
         lifecycle : typing.Optional[LifecyclePolicy]
 
-        manifest_sources : typing.Optional[typing.Sequence[typing.Dict[str, TemplateUpdateManifestSourcesItemValue]]]
+        manifest_sources : typing.Optional[typing.Sequence[typing.Dict[str, ManifestSourceValue]]]
 
         memory_mb : typing.Optional[int]
 
@@ -842,9 +827,7 @@ class AsyncRawSandboxTemplatesClient:
                 ),
                 "manifest_sources": convert_and_respect_annotation_metadata(
                     object_=manifest_sources,
-                    annotation=typing.Optional[
-                        typing.Sequence[typing.Dict[str, TemplateUpdateManifestSourcesItemValue]]
-                    ],
+                    annotation=typing.Optional[typing.Sequence[typing.Dict[str, ManifestSourceValue]]],
                     direction="write",
                 ),
                 "memory_mb": memory_mb,

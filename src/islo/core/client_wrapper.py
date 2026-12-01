@@ -36,12 +36,12 @@ class BaseClientWrapper:
         import platform
 
         headers: typing.Dict[str, str] = {
-            "User-Agent": "islo/0.3.22",
+            "User-Agent": "islo/0.3.23",
             "X-Fern-Language": "Python",
             "X-Fern-Runtime": f"python/{platform.python_version()}",
             "X-Fern-Platform": f"{platform.system().lower()}/{platform.release()}",
             "X-Fern-SDK-Name": "islo",
-            "X-Fern-SDK-Version": "0.3.22",
+            "X-Fern-SDK-Version": "0.3.23",
             **(self.get_custom_headers() or {}),
         }
         headers["X-Islo-Api-Version"] = self._api_version

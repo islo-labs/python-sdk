@@ -16998,7 +16998,7 @@ client.sandbox_templates.create_sandbox_template(
 <dl>
 <dd>
 
-**manifest_sources:** `typing.Optional[typing.List[typing.Dict[str, TemplateCreateManifestSourcesItemValue]]]` 
+**manifest_sources:** `typing.Optional[typing.List[typing.Dict[str, ManifestSourceValue]]]` 
     
 </dd>
 </dl>
@@ -17266,7 +17266,7 @@ client.sandbox_templates.update_sandbox_template(
 <dl>
 <dd>
 
-**manifest_sources:** `typing.Optional[typing.List[typing.Dict[str, TemplateUpdateManifestSourcesItemValue]]]` 
+**manifest_sources:** `typing.Optional[typing.List[typing.Dict[str, ManifestSourceValue]]]` 
     
 </dd>
 </dl>

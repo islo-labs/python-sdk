@@ -10,10 +10,10 @@ from .machine_build import MachineBuild
 from .machine_repo import MachineRepo
 from .machine_response_capabilities_item import MachineResponseCapabilitiesItem
 from .machine_response_level import MachineResponseLevel
-from .machine_response_manifest_sources_item_value import MachineResponseManifestSourcesItemValue
 from .machine_response_platform import MachineResponsePlatform
 from .machine_response_status import MachineResponseStatus
 from .machine_schedule import MachineSchedule
+from .manifest_source_value import ManifestSourceValue
 
 
 class MachineResponse(UniversalBaseModel):
@@ -27,7 +27,7 @@ class MachineResponse(UniversalBaseModel):
     level: typing.Optional[MachineResponseLevel] = None
     lifecycle: typing.Optional[LifecyclePolicy] = None
     line_name: str
-    manifest_sources: typing.Optional[typing.List[typing.Dict[str, MachineResponseManifestSourcesItemValue]]] = None
+    manifest_sources: typing.Optional[typing.List[typing.Dict[str, ManifestSourceValue]]] = None
     memory_mb: int
     name: str
     platform: typing.Optional[MachineResponsePlatform] = None

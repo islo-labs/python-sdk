@@ -7,13 +7,12 @@ from ..core.request_options import RequestOptions
 from ..types.control_plane_git_source import ControlPlaneGitSource
 from ..types.lifecycle_policy import LifecyclePolicy
 from ..types.list_page_template_list_item import ListPageTemplateListItem
+from ..types.manifest_source_value import ManifestSourceValue
 from ..types.template_response import TemplateResponse
 from .raw_client import AsyncRawSandboxTemplatesClient, RawSandboxTemplatesClient
 from .types.template_create_init import TemplateCreateInit
-from .types.template_create_manifest_sources_item_value import TemplateCreateManifestSourcesItemValue
 from .types.template_create_platform import TemplateCreatePlatform
 from .types.template_update_init import TemplateUpdateInit
-from .types.template_update_manifest_sources_item_value import TemplateUpdateManifestSourcesItemValue
 from .types.template_update_platform import TemplateUpdatePlatform
 
 # this is used as the default value for optional parameters
@@ -81,9 +80,7 @@ class SandboxTemplatesClient:
         gateway_profile_name: typing.Optional[str] = OMIT,
         init: typing.Optional[TemplateCreateInit] = OMIT,
         lifecycle: typing.Optional[LifecyclePolicy] = OMIT,
-        manifest_sources: typing.Optional[
-            typing.Sequence[typing.Dict[str, TemplateCreateManifestSourcesItemValue]]
-        ] = OMIT,
+        manifest_sources: typing.Optional[typing.Sequence[typing.Dict[str, ManifestSourceValue]]] = OMIT,
         memory_mb: typing.Optional[int] = OMIT,
         platform: typing.Optional[TemplateCreatePlatform] = OMIT,
         snapshot_name: typing.Optional[str] = OMIT,
@@ -106,7 +103,7 @@ class SandboxTemplatesClient:
 
         lifecycle : typing.Optional[LifecyclePolicy]
 
-        manifest_sources : typing.Optional[typing.Sequence[typing.Dict[str, TemplateCreateManifestSourcesItemValue]]]
+        manifest_sources : typing.Optional[typing.Sequence[typing.Dict[str, ManifestSourceValue]]]
 
         memory_mb : typing.Optional[int]
 
@@ -229,9 +226,7 @@ class SandboxTemplatesClient:
         gateway_profile_name: typing.Optional[str] = OMIT,
         init: typing.Optional[TemplateUpdateInit] = OMIT,
         lifecycle: typing.Optional[LifecyclePolicy] = OMIT,
-        manifest_sources: typing.Optional[
-            typing.Sequence[typing.Dict[str, TemplateUpdateManifestSourcesItemValue]]
-        ] = OMIT,
+        manifest_sources: typing.Optional[typing.Sequence[typing.Dict[str, ManifestSourceValue]]] = OMIT,
         memory_mb: typing.Optional[int] = OMIT,
         platform: typing.Optional[TemplateUpdatePlatform] = OMIT,
         snapshot_name: typing.Optional[str] = OMIT,
@@ -254,7 +249,7 @@ class SandboxTemplatesClient:
 
         lifecycle : typing.Optional[LifecyclePolicy]
 
-        manifest_sources : typing.Optional[typing.Sequence[typing.Dict[str, TemplateUpdateManifestSourcesItemValue]]]
+        manifest_sources : typing.Optional[typing.Sequence[typing.Dict[str, ManifestSourceValue]]]
 
         memory_mb : typing.Optional[int]
 
@@ -413,9 +408,7 @@ class AsyncSandboxTemplatesClient:
         gateway_profile_name: typing.Optional[str] = OMIT,
         init: typing.Optional[TemplateCreateInit] = OMIT,
         lifecycle: typing.Optional[LifecyclePolicy] = OMIT,
-        manifest_sources: typing.Optional[
-            typing.Sequence[typing.Dict[str, TemplateCreateManifestSourcesItemValue]]
-        ] = OMIT,
+        manifest_sources: typing.Optional[typing.Sequence[typing.Dict[str, ManifestSourceValue]]] = OMIT,
         memory_mb: typing.Optional[int] = OMIT,
         platform: typing.Optional[TemplateCreatePlatform] = OMIT,
         snapshot_name: typing.Optional[str] = OMIT,
@@ -438,7 +431,7 @@ class AsyncSandboxTemplatesClient:
 
         lifecycle : typing.Optional[LifecyclePolicy]
 
-        manifest_sources : typing.Optional[typing.Sequence[typing.Dict[str, TemplateCreateManifestSourcesItemValue]]]
+        manifest_sources : typing.Optional[typing.Sequence[typing.Dict[str, ManifestSourceValue]]]
 
         memory_mb : typing.Optional[int]
 
@@ -587,9 +580,7 @@ class AsyncSandboxTemplatesClient:
         gateway_profile_name: typing.Optional[str] = OMIT,
         init: typing.Optional[TemplateUpdateInit] = OMIT,
         lifecycle: typing.Optional[LifecyclePolicy] = OMIT,
-        manifest_sources: typing.Optional[
-            typing.Sequence[typing.Dict[str, TemplateUpdateManifestSourcesItemValue]]
-        ] = OMIT,
+        manifest_sources: typing.Optional[typing.Sequence[typing.Dict[str, ManifestSourceValue]]] = OMIT,
         memory_mb: typing.Optional[int] = OMIT,
         platform: typing.Optional[TemplateUpdatePlatform] = OMIT,
         snapshot_name: typing.Optional[str] = OMIT,
@@ -612,7 +603,7 @@ class AsyncSandboxTemplatesClient:
 
         lifecycle : typing.Optional[LifecyclePolicy]
 
-        manifest_sources : typing.Optional[typing.Sequence[typing.Dict[str, TemplateUpdateManifestSourcesItemValue]]]
+        manifest_sources : typing.Optional[typing.Sequence[typing.Dict[str, ManifestSourceValue]]]
 
         memory_mb : typing.Optional[int]
 
