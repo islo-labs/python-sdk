@@ -12,6 +12,7 @@ class LineSuggestionRunInputKind(enum.StrEnum):
     GITHUB_ISSUE_URL = "github_issue_url"
     GITHUB_PULL_REQUEST_URL = "github_pull_request_url"
     GITLAB_MERGE_REQUEST_URL = "gitlab_merge_request_url"
+    GITLAB_ISSUE_URL = "gitlab_issue_url"
     TEXT = "text"
     _UNKNOWN = "__LINESUGGESTIONRUNINPUTKIND_UNKNOWN__"
     """
@@ -30,6 +31,7 @@ class LineSuggestionRunInputKind(enum.StrEnum):
         github_issue_url: typing.Callable[[], T_Result],
         github_pull_request_url: typing.Callable[[], T_Result],
         gitlab_merge_request_url: typing.Callable[[], T_Result],
+        gitlab_issue_url: typing.Callable[[], T_Result],
         text: typing.Callable[[], T_Result],
         _unknown_member: typing.Callable[[str], T_Result],
     ) -> T_Result:
@@ -41,6 +43,8 @@ class LineSuggestionRunInputKind(enum.StrEnum):
             return github_pull_request_url()
         if self is LineSuggestionRunInputKind.GITLAB_MERGE_REQUEST_URL:
             return gitlab_merge_request_url()
+        if self is LineSuggestionRunInputKind.GITLAB_ISSUE_URL:
+            return gitlab_issue_url()
         if self is LineSuggestionRunInputKind.TEXT:
             return text()
         return _unknown_member(self._value_)

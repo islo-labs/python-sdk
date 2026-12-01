@@ -12,7 +12,6 @@ if typing.TYPE_CHECKING:
         TemplateCreateInit_Full,
         TemplateCreateInit_Minimal,
     )
-    from .template_create_manifest_sources_item_value import TemplateCreateManifestSourcesItemValue
     from .template_create_platform import TemplateCreatePlatform
     from .template_update_init import (
         TemplateUpdateInit,
@@ -20,20 +19,17 @@ if typing.TYPE_CHECKING:
         TemplateUpdateInit_Full,
         TemplateUpdateInit_Minimal,
     )
-    from .template_update_manifest_sources_item_value import TemplateUpdateManifestSourcesItemValue
     from .template_update_platform import TemplateUpdatePlatform
 _dynamic_imports: typing.Dict[str, str] = {
     "TemplateCreateInit": ".template_create_init",
     "TemplateCreateInit_Custom": ".template_create_init",
     "TemplateCreateInit_Full": ".template_create_init",
     "TemplateCreateInit_Minimal": ".template_create_init",
-    "TemplateCreateManifestSourcesItemValue": ".template_create_manifest_sources_item_value",
     "TemplateCreatePlatform": ".template_create_platform",
     "TemplateUpdateInit": ".template_update_init",
     "TemplateUpdateInit_Custom": ".template_update_init",
     "TemplateUpdateInit_Full": ".template_update_init",
     "TemplateUpdateInit_Minimal": ".template_update_init",
-    "TemplateUpdateManifestSourcesItemValue": ".template_update_manifest_sources_item_value",
     "TemplateUpdatePlatform": ".template_update_platform",
 }
 
@@ -64,12 +60,10 @@ __all__ = [
     "TemplateCreateInit_Custom",
     "TemplateCreateInit_Full",
     "TemplateCreateInit_Minimal",
-    "TemplateCreateManifestSourcesItemValue",
     "TemplateCreatePlatform",
     "TemplateUpdateInit",
     "TemplateUpdateInit_Custom",
     "TemplateUpdateInit_Full",
     "TemplateUpdateInit_Minimal",
-    "TemplateUpdateManifestSourcesItemValue",
     "TemplateUpdatePlatform",
 ]

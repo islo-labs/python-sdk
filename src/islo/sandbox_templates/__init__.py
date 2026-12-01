@@ -11,13 +11,11 @@ if typing.TYPE_CHECKING:
         TemplateCreateInit_Custom,
         TemplateCreateInit_Full,
         TemplateCreateInit_Minimal,
-        TemplateCreateManifestSourcesItemValue,
         TemplateCreatePlatform,
         TemplateUpdateInit,
         TemplateUpdateInit_Custom,
         TemplateUpdateInit_Full,
         TemplateUpdateInit_Minimal,
-        TemplateUpdateManifestSourcesItemValue,
         TemplateUpdatePlatform,
     )
 _dynamic_imports: typing.Dict[str, str] = {
@@ -25,13 +23,11 @@ _dynamic_imports: typing.Dict[str, str] = {
     "TemplateCreateInit_Custom": ".types",
     "TemplateCreateInit_Full": ".types",
     "TemplateCreateInit_Minimal": ".types",
-    "TemplateCreateManifestSourcesItemValue": ".types",
     "TemplateCreatePlatform": ".types",
     "TemplateUpdateInit": ".types",
     "TemplateUpdateInit_Custom": ".types",
     "TemplateUpdateInit_Full": ".types",
     "TemplateUpdateInit_Minimal": ".types",
-    "TemplateUpdateManifestSourcesItemValue": ".types",
     "TemplateUpdatePlatform": ".types",
 }
 
@@ -62,12 +58,10 @@ __all__ = [
     "TemplateCreateInit_Custom",
     "TemplateCreateInit_Full",
     "TemplateCreateInit_Minimal",
-    "TemplateCreateManifestSourcesItemValue",
     "TemplateCreatePlatform",
     "TemplateUpdateInit",
     "TemplateUpdateInit_Custom",
     "TemplateUpdateInit_Full",
     "TemplateUpdateInit_Minimal",
-    "TemplateUpdateManifestSourcesItemValue",
     "TemplateUpdatePlatform",
 ]
