@@ -20,9 +20,9 @@
       "extra_fields": "allow"
     }
   },
-  "originGitCommit": "1b4653e6c8668ce0c3e88f55d935d30482ed1404",
+  "originGitCommit": "385fc58215a6ee394ee7124a79115c95e90aef67",
   "originGitCommitIsDirty": false,
   "invokedBy": "ci",
   "ciProvider": "github",
-  "sdkVersion": "0.3.21"
+  "sdkVersion": "0.3.22"
 }

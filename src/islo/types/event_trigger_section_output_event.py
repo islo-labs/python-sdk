@@ -10,7 +10,8 @@ T_Result = typing.TypeVar("T_Result")
 class EventTriggerSectionOutputEvent(enum.StrEnum):
     ISLO_LINE_RUN_STARTED = "islo.line_run.started"
     ISLO_LINE_RUN_FINISHED = "islo.line_run.finished"
-    ISLO_JOB_RUN_FINISHED = "islo.job_run.finished"
+    ISLO_LINE_RUN_STAGE_STARTED = "islo.line_run.stage_started"
+    ISLO_LINE_RUN_STAGE_FINISHED = "islo.line_run.stage_finished"
     _UNKNOWN = "__EVENTTRIGGERSECTIONOUTPUTEVENT_UNKNOWN__"
     """
     This member is used for forward compatibility. If the value is not recognized by the enum, it will be stored here, and the raw value is accessible through `.value`.
@@ -26,13 +27,16 @@ class EventTriggerSectionOutputEvent(enum.StrEnum):
         self,
         islo_line_run_started: typing.Callable[[], T_Result],
         islo_line_run_finished: typing.Callable[[], T_Result],
-        islo_job_run_finished: typing.Callable[[], T_Result],
+        islo_line_run_stage_started: typing.Callable[[], T_Result],
+        islo_line_run_stage_finished: typing.Callable[[], T_Result],
         _unknown_member: typing.Callable[[str], T_Result],
     ) -> T_Result:
         if self is EventTriggerSectionOutputEvent.ISLO_LINE_RUN_STARTED:
             return islo_line_run_started()
         if self is EventTriggerSectionOutputEvent.ISLO_LINE_RUN_FINISHED:
             return islo_line_run_finished()
-        if self is EventTriggerSectionOutputEvent.ISLO_JOB_RUN_FINISHED:
-            return islo_job_run_finished()
+        if self is EventTriggerSectionOutputEvent.ISLO_LINE_RUN_STAGE_STARTED:
+            return islo_line_run_stage_started()
+        if self is EventTriggerSectionOutputEvent.ISLO_LINE_RUN_STAGE_FINISHED:
+            return islo_line_run_stage_finished()
         return _unknown_member(self._value_)
