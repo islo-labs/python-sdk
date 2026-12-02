@@ -95,7 +95,16 @@ client = Islo(token=provider)
 | Environment Variable | Description | Default |
 |---------------------|-------------|---------|
 | `ISLO_API_KEY` | Bearer token for authentication | — |
+| `ISLO_COMPUTE_URL` | Compute API base URL override | Tenant default from `/tenants/regions` |
 | `ISLO_BASE_URL` | API base URL | `https://api.islo.dev` |
+
+Compute routing uses `ISLO_COMPUTE_URL` when set. Otherwise the client discovers
+the `api_url` of the region marked `is_default` using authenticated
+`GET /tenants/regions` on the configured control URL. Discovery runs on the first
+compute request (including streams and async file helpers), and successful results
+are cached per client. Failed lookups or missing default regions raise an error;
+there is no fixed regional fallback. The public clients do not accept `compute_url`
+or `environment` arguments.
 
 ## Async Support
 
@@ -152,18 +161,10 @@ client.byo.start_byo_inference_setup(
 )
 ```
 
-## Environments
+## Compute URL configuration
 
-This SDK allows you to configure different environments for API requests.
-
-```python
-from islo import Islo
-from islo.environment import IsloEnvironment
-
-client = Islo(
-    environment=IsloEnvironment.PRODUCTION,
-)
-```
+Compute destinations come only from `ISLO_COMPUTE_URL` or the tenant's default
+region. To target a custom control plane, pass `base_url` or set `ISLO_BASE_URL`.
 
 ## Async Client
 

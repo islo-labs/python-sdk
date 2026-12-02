@@ -1,5 +1,6 @@
 """Tests for the custom Islo client (api_key auth, env var detection, defaults)."""
 
+import pytest
 from pytest_httpx import HTTPXMock
 
 from islo import AsyncIslo, Islo
@@ -15,7 +16,7 @@ class TestIsloClient:
         client = Islo()
         environment = client._client_wrapper.get_environment()
         assert environment.control == "https://api.islo.dev"
-        assert environment.compute == "https://ca.compute.islo.dev"
+        assert environment.compute == "https://compute.invalid"
 
     def test_env_base_url(self, monkeypatch):
         monkeypatch.setenv("ISLO_BASE_URL", "https://custom.example.com")
@@ -31,39 +32,22 @@ class TestIsloClient:
         monkeypatch.setenv("ISLO_COMPUTE_URL", "https://compute.env.example.com")
         client = Islo(
             base_url="https://explicit.example.com",
-            compute_url="https://compute.explicit.example.com",
         )
         environment = client._client_wrapper.get_environment()
         assert environment.control == "https://explicit.example.com"
-        assert environment.compute == "https://compute.explicit.example.com"
+        assert environment.compute == "https://compute.env.example.com"
 
-    def test_environment_override(self, monkeypatch):
-        monkeypatch.delenv("ISLO_BASE_URL", raising=False)
-        monkeypatch.delenv("ISLO_COMPUTE_URL", raising=False)
-        client = Islo(
-            environment=IsloEnvironment(
-                control="https://control.environment.example.com",
-                compute="https://compute.environment.example.com",
-            )
-        )
-        environment = client._client_wrapper.get_environment()
-        assert environment.control == "https://control.environment.example.com"
-        assert environment.compute == "https://compute.environment.example.com"
-
-    def test_explicit_urls_override_environment(self, monkeypatch):
-        monkeypatch.delenv("ISLO_BASE_URL", raising=False)
-        monkeypatch.delenv("ISLO_COMPUTE_URL", raising=False)
-        client = Islo(
-            base_url="https://control.explicit.example.com",
-            compute_url="https://compute.explicit.example.com",
-            environment=IsloEnvironment(
-                control="https://control.environment.example.com",
-                compute="https://compute.environment.example.com",
-            ),
-        )
-        environment = client._client_wrapper.get_environment()
-        assert environment.control == "https://control.explicit.example.com"
-        assert environment.compute == "https://compute.explicit.example.com"
+    @pytest.mark.parametrize("client_class", [Islo, AsyncIslo])
+    @pytest.mark.parametrize(
+        "options",
+        [
+            {"compute_url": "https://compute.explicit.example.com"},
+            {"environment": IsloEnvironment(control="https://control.example", compute="https://compute.example")},
+        ],
+    )
+    def test_explicit_compute_configuration_is_rejected(self, client_class, options):
+        with pytest.raises(TypeError, match="unexpected keyword argument"):
+            client_class(**options)
 
     def test_api_key_creates_token_provider(self, monkeypatch):
         monkeypatch.delenv("ISLO_API_KEY", raising=False)
@@ -139,7 +123,7 @@ class TestAsyncIsloClient:
         client = AsyncIslo()
         environment = client._client_wrapper.get_environment()
         assert environment.control == "https://api.islo.dev"
-        assert environment.compute == "https://ca.compute.islo.dev"
+        assert environment.compute == "https://compute.invalid"
 
     def test_api_key_creates_async_token_provider(self, monkeypatch):
         monkeypatch.delenv("ISLO_API_KEY", raising=False)
@@ -186,7 +170,6 @@ class TestTokenProviderIntegration:
         client = Islo(
             api_key="ak_test",
             base_url="https://control.customer.example.com",
-            compute_url="https://compute.customer.example.com",
         )
         token = client._client_wrapper._api_key()
         assert token == "jwt-from-custom-control"
