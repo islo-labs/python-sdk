@@ -10,10 +10,10 @@ import httpx
 from .base_client import AsyncBaseIslo, BaseIslo
 from .core.logging import LogConfig, Logger
 from .custom.auth import AsyncTokenProvider, SyncTokenProvider
+from .custom.regions import COMPUTE_DISCOVERY_URL, AsyncComputeHttpClient, ComputeHttpClient
 from .environment import IsloEnvironment
 
 _DEFAULT_BASE_URL = "https://api.islo.dev"
-_DEFAULT_COMPUTE_URL = "https://ca.compute.islo.dev"
 _ENV_API_KEY = "ISLO_API_KEY"
 _ENV_BASE_URL = "ISLO_BASE_URL"
 _ENV_COMPUTE_URL = "ISLO_COMPUTE_URL"
@@ -44,25 +44,11 @@ def _resolve_async_auth(
     return None
 
 
-def _resolve_environment(
-    *,
-    base_url: str | None,
-    compute_url: str | None,
-    environment: IsloEnvironment | None,
-) -> IsloEnvironment:
-    """Resolve dual control/compute URLs with explicit values taking precedence."""
-    if environment is not None and base_url is None and compute_url is None:
-        return environment
-
+def _resolve_environment(*, base_url: str | None) -> IsloEnvironment:
+    """Resolve control configuration and the environment-only compute override."""
     return IsloEnvironment(
-        control=base_url
-        or os.environ.get(_ENV_BASE_URL)
-        or (environment.control if environment is not None else None)
-        or _DEFAULT_BASE_URL,
-        compute=compute_url
-        or os.environ.get(_ENV_COMPUTE_URL)
-        or (environment.compute if environment is not None else None)
-        or _DEFAULT_COMPUTE_URL,
+        control=base_url or os.environ.get(_ENV_BASE_URL) or _DEFAULT_BASE_URL,
+        compute=os.environ.get(_ENV_COMPUTE_URL) or COMPUTE_DISCOVERY_URL,
     )
 
 
@@ -86,12 +72,9 @@ class Islo(BaseIslo):
     base_url : str, optional
         Control-plane API base URL. Defaults to ``ISLO_BASE_URL`` env var or
         ``https://api.islo.dev``.
-    compute_url : str, optional
-        Compute-plane API base URL. Defaults to ``ISLO_COMPUTE_URL`` env var or
-        ``https://ca.compute.islo.dev``.
-    environment : IsloEnvironment, optional
-        Fully resolved Fern environment. Explicit ``base_url`` and
-        ``compute_url`` values override the corresponding URL.
+    Compute routing uses ``ISLO_COMPUTE_URL`` when set, otherwise the default
+    region returned by authenticated ``GET /tenants/regions``. Explicit compute
+    URL arguments and environment objects are not accepted.
     """
 
     def __init__(
@@ -99,19 +82,13 @@ class Islo(BaseIslo):
         *,
         api_key: str | None = None,
         base_url: str | None = None,
-        compute_url: str | None = None,
-        environment: IsloEnvironment | None = None,
         headers: dict[str, str] | None = None,
         timeout: float | None = None,
         follow_redirects: bool | None = True,
         httpx_client: httpx.Client | None = None,
         logging: LogConfig | Logger | None = None,
     ):
-        resolved_environment = _resolve_environment(
-            base_url=base_url,
-            compute_url=compute_url,
-            environment=environment,
-        )
+        resolved_environment = _resolve_environment(base_url=base_url)
         resolved_token = _resolve_auth(resolved_environment.control, api_key)
 
         super().__init__(
@@ -123,6 +100,15 @@ class Islo(BaseIslo):
             httpx_client=httpx_client,
             logging=logging,
         )
+        wrapper = self._client_wrapper
+        wrapper.httpx_client = ComputeHttpClient(
+            httpx_client=wrapper.httpx_client.httpx_client,
+            base_headers=wrapper.get_headers,
+            base_timeout=wrapper.get_timeout,
+            base_max_retries=wrapper.get_max_retries(),
+            logging_config=logging,
+        )
+        wrapper.httpx_client.configure_discovery(self.tenants)
 
 
 class AsyncIslo(AsyncBaseIslo):
@@ -148,12 +134,9 @@ class AsyncIslo(AsyncBaseIslo):
     base_url : str, optional
         Control-plane API base URL. Defaults to ``ISLO_BASE_URL`` env var or
         ``https://api.islo.dev``.
-    compute_url : str, optional
-        Compute-plane API base URL. Defaults to ``ISLO_COMPUTE_URL`` env var or
-        ``https://ca.compute.islo.dev``.
-    environment : IsloEnvironment, optional
-        Fully resolved Fern environment. Explicit ``base_url`` and
-        ``compute_url`` values override the corresponding URL.
+    Compute routing uses ``ISLO_COMPUTE_URL`` when set, otherwise the default
+    region returned by authenticated ``GET /tenants/regions``. Explicit compute
+    URL arguments and environment objects are not accepted.
     """
 
     def __init__(
@@ -161,8 +144,6 @@ class AsyncIslo(AsyncBaseIslo):
         *,
         api_key: str | None = None,
         base_url: str | None = None,
-        compute_url: str | None = None,
-        environment: IsloEnvironment | None = None,
         async_token: typing.Callable[[], typing.Awaitable[str]] | None = None,
         headers: dict[str, str] | None = None,
         timeout: float | None = None,
@@ -170,11 +151,7 @@ class AsyncIslo(AsyncBaseIslo):
         httpx_client: httpx.AsyncClient | None = None,
         logging: LogConfig | Logger | None = None,
     ):
-        resolved_environment = _resolve_environment(
-            base_url=base_url,
-            compute_url=compute_url,
-            environment=environment,
-        )
+        resolved_environment = _resolve_environment(base_url=base_url)
         resolved_async_token = _resolve_async_auth(resolved_environment.control, api_key, async_token)
 
         super().__init__(
@@ -186,3 +163,13 @@ class AsyncIslo(AsyncBaseIslo):
             httpx_client=httpx_client,
             logging=logging,
         )
+        wrapper = self._client_wrapper
+        wrapper.httpx_client = AsyncComputeHttpClient(
+            httpx_client=wrapper.httpx_client.httpx_client,
+            base_headers=wrapper.get_headers,
+            async_base_headers=wrapper.async_get_headers,
+            base_timeout=wrapper.get_timeout,
+            base_max_retries=wrapper.get_max_retries(),
+            logging_config=logging,
+        )
+        wrapper.httpx_client.configure_discovery(self.tenants)

@@ -11,4 +11,4 @@ class IsloEnvironment:
         self.compute = compute
 
 
-IsloEnvironment.PRODUCTION = IsloEnvironment(control="https://api.islo.dev", compute="https://ca.compute.islo.dev")
+IsloEnvironment.PRODUCTION = IsloEnvironment(control="https://api.islo.dev", compute="https://compute.invalid")

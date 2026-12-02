@@ -193,7 +193,10 @@ async def _async_get_client_internals(
     """
     wrapper = client._client_wrapper
     headers = await wrapper.async_get_headers()
-    return wrapper.get_environment().compute, headers
+    compute_url = wrapper.get_environment().compute
+    if compute_url == "https://compute.invalid":
+        compute_url = await wrapper.httpx_client.resolve_compute_url()
+    return compute_url, headers
 
 
 async def async_upload_file(
