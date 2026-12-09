@@ -12,6 +12,11 @@ class ComputeRegionResponse(UniversalBaseModel):
     Base HTTPS URL for the region's compute API.
     """
 
+    gateway_url: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Base HTTPS URL of the region's gateway for browser-proxy calls; empty when the region uses the default gateway.
+    """
+
     is_default: typing.Optional[bool] = pydantic.Field(default=None)
     """
     Whether this is the tenant's default compute region.

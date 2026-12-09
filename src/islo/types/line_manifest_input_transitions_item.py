@@ -13,7 +13,10 @@ from .agentic_transition_option import AgenticTransitionOption
 from .conditional_transition_input_from import ConditionalTransitionInputFrom
 from .conditional_transition_input_params_value import ConditionalTransitionInputParamsValue
 from .conditional_transition_input_to import ConditionalTransitionInputTo
+from .event_match_input import EventMatchInput
 from .transition_target import TransitionTarget
+from .wait_transition_input_params_value import WaitTransitionInputParamsValue
+from .wait_transition_input_timeout import WaitTransitionInputTimeout
 
 
 class LineManifestInputTransitionsItem_Agentic(UniversalBaseModel):
@@ -44,8 +47,27 @@ class LineManifestInputTransitionsItem_Conditional(UniversalBaseModel):
     model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)
 
 
+class LineManifestInputTransitionsItem_Wait(UniversalBaseModel):
+    type: typing.Literal["wait"] = "wait"
+    event_param: typing.Optional[str] = None
+    for_: typing_extensions.Annotated[EventMatchInput, FieldMetadata(alias="for"), pydantic.Field(alias="for")]
+    from_: typing_extensions.Annotated[str, FieldMetadata(alias="from"), pydantic.Field(alias="from")]
+    id: str
+    on_event: str
+    on_timeout: str
+    params: typing.Optional[typing.Dict[str, WaitTransitionInputParamsValue]] = None
+    timeout: WaitTransitionInputTimeout
+    when: typing.Optional["LineConditionInput"] = None
+
+    model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)
+
+
 LineManifestInputTransitionsItem = typing_extensions.Annotated[
-    typing.Union[LineManifestInputTransitionsItem_Agentic, LineManifestInputTransitionsItem_Conditional],
+    typing.Union[
+        LineManifestInputTransitionsItem_Agentic,
+        LineManifestInputTransitionsItem_Conditional,
+        LineManifestInputTransitionsItem_Wait,
+    ],
     pydantic.Field(discriminator="type"),
 ]
 from .compound_condition_input import CompoundConditionInput  # noqa: E402, I001
@@ -54,6 +76,12 @@ from .not_condition_input import NotConditionInput  # noqa: E402, I001
 
 update_forward_refs(
     LineManifestInputTransitionsItem_Conditional,
+    CompoundConditionInput=CompoundConditionInput,
+    LineConditionInput=LineConditionInput,
+    NotConditionInput=NotConditionInput,
+)
+update_forward_refs(
+    LineManifestInputTransitionsItem_Wait,
     CompoundConditionInput=CompoundConditionInput,
     LineConditionInput=LineConditionInput,
     NotConditionInput=NotConditionInput,

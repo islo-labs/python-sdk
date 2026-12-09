@@ -11,9 +11,10 @@ from ..types.custom_service_create_response import CustomServiceCreateResponse
 from ..types.integration_detail_response import IntegrationDetailResponse
 from ..types.integration_level import IntegrationLevel
 from ..types.jira_forge_connect_response import JiraForgeConnectResponse
-from ..types.jira_pair_preview_response import JiraPairPreviewResponse
+from ..types.jira_generated_code_response import JiraGeneratedCodeResponse
 from ..types.jira_site_disconnect_response import JiraSiteDisconnectResponse
 from ..types.jira_site_response import JiraSiteResponse
+from ..types.jira_tenant_pair_preview_response import JiraTenantPairPreviewResponse
 from ..types.list_page_custom_service import ListPageCustomService
 from ..types.list_page_git_lab_project import ListPageGitLabProject
 from ..types.list_page_integration_provider import ListPageIntegrationProvider
@@ -119,13 +120,94 @@ class IntegrationsClient:
         _response = self._raw_client.connect_atlassian_forge(request_options=request_options)
         return _response.data
 
-    def confirm_atlassian_forge_pair_code(
-        self, *, code: str, request_options: typing.Optional[RequestOptions] = None
+    def confirm_atlassian_forge_pair_code(self, *, request_options: typing.Optional[RequestOptions] = None) -> None:
+        """
+        Parameters
+        ----------
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        None
+
+        Examples
+        --------
+        from islo import Islo
+        from islo.environment import IsloEnvironment
+
+        client = Islo(
+            "2026-09-15",
+            api_key="YOUR_API_KEY",
+            environment=IsloEnvironment.PRODUCTION,
+        )
+        client.integrations.confirm_atlassian_forge_pair_code()
+        """
+        _response = self._raw_client.confirm_atlassian_forge_pair_code(request_options=request_options)
+        return _response.data
+
+    def preview_atlassian_forge_pair_code(self, *, request_options: typing.Optional[RequestOptions] = None) -> None:
+        """
+        Parameters
+        ----------
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        None
+
+        Examples
+        --------
+        from islo import Islo
+        from islo.environment import IsloEnvironment
+
+        client = Islo(
+            "2026-09-15",
+            api_key="YOUR_API_KEY",
+            environment=IsloEnvironment.PRODUCTION,
+        )
+        client.integrations.preview_atlassian_forge_pair_code()
+        """
+        _response = self._raw_client.preview_atlassian_forge_pair_code(request_options=request_options)
+        return _response.data
+
+    def generate_atlassian_forge_pairing_code(
+        self, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> JiraGeneratedCodeResponse:
+        """
+        Parameters
+        ----------
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        JiraGeneratedCodeResponse
+            Successful Response
+
+        Examples
+        --------
+        from islo import Islo
+        from islo.environment import IsloEnvironment
+
+        client = Islo(
+            "2026-09-15",
+            api_key="YOUR_API_KEY",
+            environment=IsloEnvironment.PRODUCTION,
+        )
+        client.integrations.generate_atlassian_forge_pairing_code()
+        """
+        _response = self._raw_client.generate_atlassian_forge_pairing_code(request_options=request_options)
+        return _response.data
+
+    def confirm_atlassian_forge_pending_pairing(
+        self, *, pairing_id: str, request_options: typing.Optional[RequestOptions] = None
     ) -> JiraSiteResponse:
         """
         Parameters
         ----------
-        code : str
+        pairing_id : str
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -145,27 +227,29 @@ class IntegrationsClient:
             api_key="YOUR_API_KEY",
             environment=IsloEnvironment.PRODUCTION,
         )
-        client.integrations.confirm_atlassian_forge_pair_code(
-            code="code",
+        client.integrations.confirm_atlassian_forge_pending_pairing(
+            pairing_id="pairing_id",
         )
         """
-        _response = self._raw_client.confirm_atlassian_forge_pair_code(code=code, request_options=request_options)
+        _response = self._raw_client.confirm_atlassian_forge_pending_pairing(
+            pairing_id=pairing_id, request_options=request_options
+        )
         return _response.data
 
-    def preview_atlassian_forge_pair_code(
-        self, *, code: str, request_options: typing.Optional[RequestOptions] = None
-    ) -> JiraPairPreviewResponse:
+    def preview_atlassian_forge_pending_pairing(
+        self, *, pairing_id: str, request_options: typing.Optional[RequestOptions] = None
+    ) -> JiraTenantPairPreviewResponse:
         """
         Parameters
         ----------
-        code : str
+        pairing_id : str
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
         Returns
         -------
-        JiraPairPreviewResponse
+        JiraTenantPairPreviewResponse
             Successful Response
 
         Examples
@@ -178,11 +262,13 @@ class IntegrationsClient:
             api_key="YOUR_API_KEY",
             environment=IsloEnvironment.PRODUCTION,
         )
-        client.integrations.preview_atlassian_forge_pair_code(
-            code="code",
+        client.integrations.preview_atlassian_forge_pending_pairing(
+            pairing_id="pairing_id",
         )
         """
-        _response = self._raw_client.preview_atlassian_forge_pair_code(code=code, request_options=request_options)
+        _response = self._raw_client.preview_atlassian_forge_pending_pairing(
+            pairing_id=pairing_id, request_options=request_options
+        )
         return _response.data
 
     def list_atlassian_forge_sites(
@@ -930,12 +1016,121 @@ class AsyncIntegrationsClient:
         return _response.data
 
     async def confirm_atlassian_forge_pair_code(
-        self, *, code: str, request_options: typing.Optional[RequestOptions] = None
+        self, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> None:
+        """
+        Parameters
+        ----------
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        None
+
+        Examples
+        --------
+        import asyncio
+
+        from islo import AsyncIslo
+        from islo.environment import IsloEnvironment
+
+        client = AsyncIslo(
+            "2026-09-15",
+            api_key="YOUR_API_KEY",
+            environment=IsloEnvironment.PRODUCTION,
+        )
+
+
+        async def main() -> None:
+            await client.integrations.confirm_atlassian_forge_pair_code()
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.confirm_atlassian_forge_pair_code(request_options=request_options)
+        return _response.data
+
+    async def preview_atlassian_forge_pair_code(
+        self, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> None:
+        """
+        Parameters
+        ----------
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        None
+
+        Examples
+        --------
+        import asyncio
+
+        from islo import AsyncIslo
+        from islo.environment import IsloEnvironment
+
+        client = AsyncIslo(
+            "2026-09-15",
+            api_key="YOUR_API_KEY",
+            environment=IsloEnvironment.PRODUCTION,
+        )
+
+
+        async def main() -> None:
+            await client.integrations.preview_atlassian_forge_pair_code()
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.preview_atlassian_forge_pair_code(request_options=request_options)
+        return _response.data
+
+    async def generate_atlassian_forge_pairing_code(
+        self, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> JiraGeneratedCodeResponse:
+        """
+        Parameters
+        ----------
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        JiraGeneratedCodeResponse
+            Successful Response
+
+        Examples
+        --------
+        import asyncio
+
+        from islo import AsyncIslo
+        from islo.environment import IsloEnvironment
+
+        client = AsyncIslo(
+            "2026-09-15",
+            api_key="YOUR_API_KEY",
+            environment=IsloEnvironment.PRODUCTION,
+        )
+
+
+        async def main() -> None:
+            await client.integrations.generate_atlassian_forge_pairing_code()
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.generate_atlassian_forge_pairing_code(request_options=request_options)
+        return _response.data
+
+    async def confirm_atlassian_forge_pending_pairing(
+        self, *, pairing_id: str, request_options: typing.Optional[RequestOptions] = None
     ) -> JiraSiteResponse:
         """
         Parameters
         ----------
-        code : str
+        pairing_id : str
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -960,30 +1155,32 @@ class AsyncIntegrationsClient:
 
 
         async def main() -> None:
-            await client.integrations.confirm_atlassian_forge_pair_code(
-                code="code",
+            await client.integrations.confirm_atlassian_forge_pending_pairing(
+                pairing_id="pairing_id",
             )
 
 
         asyncio.run(main())
         """
-        _response = await self._raw_client.confirm_atlassian_forge_pair_code(code=code, request_options=request_options)
+        _response = await self._raw_client.confirm_atlassian_forge_pending_pairing(
+            pairing_id=pairing_id, request_options=request_options
+        )
         return _response.data
 
-    async def preview_atlassian_forge_pair_code(
-        self, *, code: str, request_options: typing.Optional[RequestOptions] = None
-    ) -> JiraPairPreviewResponse:
+    async def preview_atlassian_forge_pending_pairing(
+        self, *, pairing_id: str, request_options: typing.Optional[RequestOptions] = None
+    ) -> JiraTenantPairPreviewResponse:
         """
         Parameters
         ----------
-        code : str
+        pairing_id : str
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
         Returns
         -------
-        JiraPairPreviewResponse
+        JiraTenantPairPreviewResponse
             Successful Response
 
         Examples
@@ -1001,14 +1198,16 @@ class AsyncIntegrationsClient:
 
 
         async def main() -> None:
-            await client.integrations.preview_atlassian_forge_pair_code(
-                code="code",
+            await client.integrations.preview_atlassian_forge_pending_pairing(
+                pairing_id="pairing_id",
             )
 
 
         asyncio.run(main())
         """
-        _response = await self._raw_client.preview_atlassian_forge_pair_code(code=code, request_options=request_options)
+        _response = await self._raw_client.preview_atlassian_forge_pending_pairing(
+            pairing_id=pairing_id, request_options=request_options
+        )
         return _response.data
 
     async def list_atlassian_forge_sites(

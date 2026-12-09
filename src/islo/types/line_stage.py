@@ -4,6 +4,7 @@ import typing
 
 import pydantic
 from ..core.pydantic_utilities import UniversalBaseModel
+from .event_declaration import EventDeclaration
 from .job_output_spec import JobOutputSpec
 from .job_param_spec import JobParamSpec
 from .line_stage_effort import LineStageEffort
@@ -23,6 +24,11 @@ class LineStage(UniversalBaseModel):
     concurrency: typing.Optional[int] = None
     description: typing.Optional[str] = None
     effort: typing.Optional[LineStageEffort] = None
+    emits: typing.Optional[typing.Dict[str, EventDeclaration]] = pydantic.Field(default=None)
+    """
+    Agent-stage event declarations. Job-backed stages declare emits on the Job manifest instead.
+    """
+
     fanout: typing.Optional[LineStageFanout] = None
     harness: typing.Optional[LineStageHarness] = None
     id: str

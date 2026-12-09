@@ -6,7 +6,10 @@ import typing
 import pydantic
 from ..core.pydantic_utilities import UniversalBaseModel
 from .artifact_summary import ArtifactSummary
+from .event_wait_summary import EventWaitSummary
 from .line_run_actor import LineRunActor
+from .line_run_detail_attention import LineRunDetailAttention
+from .line_run_error import LineRunError
 from .line_run_failure import LineRunFailure
 from .line_run_open_question import LineRunOpenQuestion
 from .line_run_retry_action import LineRunRetryAction
@@ -26,13 +29,18 @@ class LineRunDetail(UniversalBaseModel):
     active_seconds: typing.Optional[float] = None
     artifact_count: typing.Optional[int] = None
     artifacts: typing.Optional[typing.List[ArtifactSummary]] = None
+    attention: typing.Optional[LineRunDetailAttention] = None
     budget_used_usd: typing.Optional[str] = None
+    change_id: typing.Optional[str] = None
     chat_settings: typing.Optional[TenantChatSettings] = None
     completed_at: typing.Optional[dt.datetime] = None
     compute_cost_cents: typing.Optional[int] = None
     cost_rated_at: typing.Optional[dt.datetime] = None
     created_at: dt.datetime
+    error: typing.Optional[LineRunError] = None
     error_message: typing.Optional[str] = None
+    error_summary: typing.Optional[str] = None
+    event_waits: typing.Optional[typing.List[EventWaitSummary]] = None
     factory_id: typing.Optional[str] = None
     factory_name: typing.Optional[str] = None
     failure: typing.Optional[LineRunFailure] = None
@@ -45,6 +53,7 @@ class LineRunDetail(UniversalBaseModel):
     line_version_id: typing.Optional[str] = None
     name: str
     open_question: typing.Optional[LineRunOpenQuestion] = None
+    outcome: typing.Optional[str] = None
     park_kind: typing.Optional[str] = None
     parked_at: typing.Optional[dt.datetime] = None
     quota_parked_seconds: typing.Optional[int] = None
@@ -59,6 +68,7 @@ class LineRunDetail(UniversalBaseModel):
     started_at: typing.Optional[dt.datetime] = None
     status: str
     stop: typing.Optional[LineRunStop] = None
+    stop_reason: typing.Optional[str] = None
     subscription_sessions: typing.Optional[typing.List[SubscriptionSessionSummary]] = None
     subscription_usage: typing.Optional[SubscriptionUsageSummary] = None
     subscription_window_timeline: typing.Optional[typing.List[SubscriptionWindowPayload]] = None

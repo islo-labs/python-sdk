@@ -10,6 +10,7 @@ from ..core.pydantic_utilities import UniversalBaseModel
 class ChatLineRun(UniversalBaseModel):
     completed_at: typing.Optional[dt.datetime] = None
     created_at: dt.datetime
+    error_summary: typing.Optional[str] = None
     factory_key: str
     name: str
     run_id: str

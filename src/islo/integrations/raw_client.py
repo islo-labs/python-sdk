@@ -28,9 +28,10 @@ from ..types.error_response import ErrorResponse
 from ..types.integration_detail_response import IntegrationDetailResponse
 from ..types.integration_level import IntegrationLevel
 from ..types.jira_forge_connect_response import JiraForgeConnectResponse
-from ..types.jira_pair_preview_response import JiraPairPreviewResponse
+from ..types.jira_generated_code_response import JiraGeneratedCodeResponse
 from ..types.jira_site_disconnect_response import JiraSiteDisconnectResponse
 from ..types.jira_site_response import JiraSiteResponse
+from ..types.jira_tenant_pair_preview_response import JiraTenantPairPreviewResponse
 from ..types.list_page_custom_service import ListPageCustomService
 from ..types.list_page_git_lab_project import ListPageGitLabProject
 from ..types.list_page_integration_provider import ListPageIntegrationProvider
@@ -223,12 +224,190 @@ class RawIntegrationsClient:
         raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
 
     def confirm_atlassian_forge_pair_code(
-        self, *, code: str, request_options: typing.Optional[RequestOptions] = None
+        self, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> HttpResponse[None]:
+        """
+        Parameters
+        ----------
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        HttpResponse[None]
+        """
+        _response = self._client_wrapper.httpx_client.request(
+            "integrations/atlassian/forge/pair-confirm",
+            base_url=self._client_wrapper.get_environment().control,
+            method="POST",
+            request_options=request_options,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                return HttpResponse(response=_response, data=None)
+            if _response.status_code == 409:
+                raise ConflictError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    def preview_atlassian_forge_pair_code(
+        self, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> HttpResponse[None]:
+        """
+        Parameters
+        ----------
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        HttpResponse[None]
+        """
+        _response = self._client_wrapper.httpx_client.request(
+            "integrations/atlassian/forge/pair-preview",
+            base_url=self._client_wrapper.get_environment().control,
+            method="POST",
+            request_options=request_options,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                return HttpResponse(response=_response, data=None)
+            if _response.status_code == 409:
+                raise ConflictError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    def generate_atlassian_forge_pairing_code(
+        self, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> HttpResponse[JiraGeneratedCodeResponse]:
+        """
+        Parameters
+        ----------
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        HttpResponse[JiraGeneratedCodeResponse]
+            Successful Response
+        """
+        _response = self._client_wrapper.httpx_client.request(
+            "integrations/atlassian/forge/pairing-codes",
+            base_url=self._client_wrapper.get_environment().control,
+            method="POST",
+            request_options=request_options,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    JiraGeneratedCodeResponse,
+                    parse_obj_as(
+                        type_=JiraGeneratedCodeResponse,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return HttpResponse(response=_response, data=_data)
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 422:
+                raise UnprocessableEntityError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 429:
+                raise TooManyRequestsError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 503:
+                raise ServiceUnavailableError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    def confirm_atlassian_forge_pending_pairing(
+        self, *, pairing_id: str, request_options: typing.Optional[RequestOptions] = None
     ) -> HttpResponse[JiraSiteResponse]:
         """
         Parameters
         ----------
-        code : str
+        pairing_id : str
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -239,11 +418,11 @@ class RawIntegrationsClient:
             Successful Response
         """
         _response = self._client_wrapper.httpx_client.request(
-            "integrations/atlassian/forge/pair-confirm",
+            "integrations/atlassian/forge/pairings/confirm",
             base_url=self._client_wrapper.get_environment().control,
             method="POST",
             json={
-                "code": code,
+                "pairing_id": pairing_id,
             },
             headers={
                 "content-type": "application/json",
@@ -347,28 +526,28 @@ class RawIntegrationsClient:
             )
         raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
 
-    def preview_atlassian_forge_pair_code(
-        self, *, code: str, request_options: typing.Optional[RequestOptions] = None
-    ) -> HttpResponse[JiraPairPreviewResponse]:
+    def preview_atlassian_forge_pending_pairing(
+        self, *, pairing_id: str, request_options: typing.Optional[RequestOptions] = None
+    ) -> HttpResponse[JiraTenantPairPreviewResponse]:
         """
         Parameters
         ----------
-        code : str
+        pairing_id : str
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
         Returns
         -------
-        HttpResponse[JiraPairPreviewResponse]
+        HttpResponse[JiraTenantPairPreviewResponse]
             Successful Response
         """
         _response = self._client_wrapper.httpx_client.request(
-            "integrations/atlassian/forge/pair-preview",
+            "integrations/atlassian/forge/pairings/preview",
             base_url=self._client_wrapper.get_environment().control,
             method="POST",
             json={
-                "code": code,
+                "pairing_id": pairing_id,
             },
             headers={
                 "content-type": "application/json",
@@ -379,9 +558,9 @@ class RawIntegrationsClient:
         try:
             if 200 <= _response.status_code < 300:
                 _data = typing.cast(
-                    JiraPairPreviewResponse,
+                    JiraTenantPairPreviewResponse,
                     parse_obj_as(
-                        type_=JiraPairPreviewResponse,  # type: ignore
+                        type_=JiraTenantPairPreviewResponse,  # type: ignore
                         object_=_response.json(),
                     ),
                 )
@@ -1917,12 +2096,190 @@ class AsyncRawIntegrationsClient:
         raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
 
     async def confirm_atlassian_forge_pair_code(
-        self, *, code: str, request_options: typing.Optional[RequestOptions] = None
+        self, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> AsyncHttpResponse[None]:
+        """
+        Parameters
+        ----------
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        AsyncHttpResponse[None]
+        """
+        _response = await self._client_wrapper.httpx_client.request(
+            "integrations/atlassian/forge/pair-confirm",
+            base_url=self._client_wrapper.get_environment().control,
+            method="POST",
+            request_options=request_options,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                return AsyncHttpResponse(response=_response, data=None)
+            if _response.status_code == 409:
+                raise ConflictError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    async def preview_atlassian_forge_pair_code(
+        self, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> AsyncHttpResponse[None]:
+        """
+        Parameters
+        ----------
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        AsyncHttpResponse[None]
+        """
+        _response = await self._client_wrapper.httpx_client.request(
+            "integrations/atlassian/forge/pair-preview",
+            base_url=self._client_wrapper.get_environment().control,
+            method="POST",
+            request_options=request_options,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                return AsyncHttpResponse(response=_response, data=None)
+            if _response.status_code == 409:
+                raise ConflictError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    async def generate_atlassian_forge_pairing_code(
+        self, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> AsyncHttpResponse[JiraGeneratedCodeResponse]:
+        """
+        Parameters
+        ----------
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        AsyncHttpResponse[JiraGeneratedCodeResponse]
+            Successful Response
+        """
+        _response = await self._client_wrapper.httpx_client.request(
+            "integrations/atlassian/forge/pairing-codes",
+            base_url=self._client_wrapper.get_environment().control,
+            method="POST",
+            request_options=request_options,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    JiraGeneratedCodeResponse,
+                    parse_obj_as(
+                        type_=JiraGeneratedCodeResponse,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return AsyncHttpResponse(response=_response, data=_data)
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 422:
+                raise UnprocessableEntityError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 429:
+                raise TooManyRequestsError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 503:
+                raise ServiceUnavailableError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    async def confirm_atlassian_forge_pending_pairing(
+        self, *, pairing_id: str, request_options: typing.Optional[RequestOptions] = None
     ) -> AsyncHttpResponse[JiraSiteResponse]:
         """
         Parameters
         ----------
-        code : str
+        pairing_id : str
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -1933,11 +2290,11 @@ class AsyncRawIntegrationsClient:
             Successful Response
         """
         _response = await self._client_wrapper.httpx_client.request(
-            "integrations/atlassian/forge/pair-confirm",
+            "integrations/atlassian/forge/pairings/confirm",
             base_url=self._client_wrapper.get_environment().control,
             method="POST",
             json={
-                "code": code,
+                "pairing_id": pairing_id,
             },
             headers={
                 "content-type": "application/json",
@@ -2041,28 +2398,28 @@ class AsyncRawIntegrationsClient:
             )
         raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
 
-    async def preview_atlassian_forge_pair_code(
-        self, *, code: str, request_options: typing.Optional[RequestOptions] = None
-    ) -> AsyncHttpResponse[JiraPairPreviewResponse]:
+    async def preview_atlassian_forge_pending_pairing(
+        self, *, pairing_id: str, request_options: typing.Optional[RequestOptions] = None
+    ) -> AsyncHttpResponse[JiraTenantPairPreviewResponse]:
         """
         Parameters
         ----------
-        code : str
+        pairing_id : str
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
         Returns
         -------
-        AsyncHttpResponse[JiraPairPreviewResponse]
+        AsyncHttpResponse[JiraTenantPairPreviewResponse]
             Successful Response
         """
         _response = await self._client_wrapper.httpx_client.request(
-            "integrations/atlassian/forge/pair-preview",
+            "integrations/atlassian/forge/pairings/preview",
             base_url=self._client_wrapper.get_environment().control,
             method="POST",
             json={
-                "code": code,
+                "pairing_id": pairing_id,
             },
             headers={
                 "content-type": "application/json",
@@ -2073,9 +2430,9 @@ class AsyncRawIntegrationsClient:
         try:
             if 200 <= _response.status_code < 300:
                 _data = typing.cast(
-                    JiraPairPreviewResponse,
+                    JiraTenantPairPreviewResponse,
                     parse_obj_as(
-                        type_=JiraPairPreviewResponse,  # type: ignore
+                        type_=JiraTenantPairPreviewResponse,  # type: ignore
                         object_=_response.json(),
                     ),
                 )

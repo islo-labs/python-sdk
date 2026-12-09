@@ -4,12 +4,13 @@ import typing
 
 import pydantic
 from ..core.pydantic_utilities import UniversalBaseModel
-from .view_response import ViewResponse
+from .factory_failure_code import FactoryFailureCode
+from .factory_failure_domain import FactoryFailureDomain
 
 
-class ListPageViewResponse(UniversalBaseModel):
-    items: typing.List[ViewResponse]
-    next_cursor: typing.Optional[str] = None
-    total: typing.Optional[int] = None
+class LineRunError(UniversalBaseModel):
+    code: FactoryFailureCode
+    domain: FactoryFailureDomain
+    message: str
 
     model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)

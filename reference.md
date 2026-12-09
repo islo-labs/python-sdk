@@ -6025,6 +6025,75 @@ client.factories.list_scoped_factory_line_run_events(
 </dl>
 </details>
 
+<details><summary><code>client.factories.<a href="src/islo/factories/client.py">stop_scoped_factory_chat_reply</a>(...) -> LineRunConversation</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from islo import Islo
+from islo.environment import IsloEnvironment
+
+client = Islo(
+    api_key="<token>",
+    api_version="<X-Islo-Api-Version>",
+    environment=IsloEnvironment.PRODUCTION,
+)
+
+client.factories.stop_scoped_factory_chat_reply(
+    factory_id="factory_id",
+    run_id="run_id",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**factory_id:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**run_id:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.factories.<a href="src/islo/factories/client.py">get_my_factory_line_run_membership</a>(...) -> CollaboratorMembership</code></summary>
 <dl>
 <dd>
@@ -9313,6 +9382,193 @@ client.agents.get_tenant_agent_chat_inputs(
 </dl>
 </details>
 
+## Changes
+<details><summary><code>client.changes.<a href="src/islo/changes/client.py">update_factory_change_phase</a>(...) -> FactoryChangeState</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from islo import Islo, ChangePhase
+from islo.environment import IsloEnvironment
+
+client = Islo(
+    api_key="<token>",
+    api_version="<X-Islo-Api-Version>",
+    environment=IsloEnvironment.PRODUCTION,
+)
+
+client.changes.update_factory_change_phase(
+    factory_id="factory_id",
+    change_id="change_id",
+    expected_phase=ChangePhase.PROPOSED,
+    idempotency_key="idempotency_key",
+    phase=ChangePhase.PROPOSED,
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**factory_id:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**change_id:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**expected_phase:** `ChangePhase` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**idempotency_key:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**phase:** `ChangePhase` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Events
+<details><summary><code>client.events.<a href="src/islo/events/client.py">emit_factory_event</a>(...) -> IsloCloudEventOutput</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from islo import Islo
+from islo.environment import IsloEnvironment
+
+client = Islo(
+    api_key="<token>",
+    api_version="<X-Islo-Api-Version>",
+    environment=IsloEnvironment.PRODUCTION,
+)
+
+client.events.emit_factory_event(
+    factory_id="factory_id",
+    data={
+        "key": "value"
+    },
+    idempotency_key="idempotency_key",
+    type="type",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**factory_id:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**data:** `typing.Dict[str, typing.Any]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**idempotency_key:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**type:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## Machines
 <details><summary><code>client.machines.<a href="src/islo/machines/client.py">list_factory_machines</a>(...) -> ListPageMachineResponse</code></summary>
 <dl>
@@ -10833,6 +11089,66 @@ client.factory.list_factory_line_run_events(
 <dd>
 
 **event_types:** `typing.Optional[typing.List[str]]` — Restrict the timeline to these event types
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.factory.<a href="src/islo/factory/client.py">stop_factory_chat_reply</a>(...) -> LineRunConversation</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from islo import Islo
+from islo.environment import IsloEnvironment
+
+client = Islo(
+    api_key="<token>",
+    api_version="<X-Islo-Api-Version>",
+    environment=IsloEnvironment.PRODUCTION,
+)
+
+client.factory.stop_factory_chat_reply(
+    run_id="run_id",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**run_id:** `str` 
     
 </dd>
 </dl>
@@ -13384,7 +13700,7 @@ client.integrations.connect_atlassian_forge()
 </dl>
 </details>
 
-<details><summary><code>client.integrations.<a href="src/islo/integrations/client.py">confirm_atlassian_forge_pair_code</a>(...) -> JiraSiteResponse</code></summary>
+<details><summary><code>client.integrations.<a href="src/islo/integrations/client.py">confirm_atlassian_forge_pair_code</a>()</code></summary>
 <dl>
 <dd>
 
@@ -13406,8 +13722,158 @@ client = Islo(
     environment=IsloEnvironment.PRODUCTION,
 )
 
-client.integrations.confirm_atlassian_forge_pair_code(
-    code="code",
+client.integrations.confirm_atlassian_forge_pair_code()
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.integrations.<a href="src/islo/integrations/client.py">preview_atlassian_forge_pair_code</a>()</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from islo import Islo
+from islo.environment import IsloEnvironment
+
+client = Islo(
+    api_key="<token>",
+    api_version="<X-Islo-Api-Version>",
+    environment=IsloEnvironment.PRODUCTION,
+)
+
+client.integrations.preview_atlassian_forge_pair_code()
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.integrations.<a href="src/islo/integrations/client.py">generate_atlassian_forge_pairing_code</a>() -> JiraGeneratedCodeResponse</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from islo import Islo
+from islo.environment import IsloEnvironment
+
+client = Islo(
+    api_key="<token>",
+    api_version="<X-Islo-Api-Version>",
+    environment=IsloEnvironment.PRODUCTION,
+)
+
+client.integrations.generate_atlassian_forge_pairing_code()
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.integrations.<a href="src/islo/integrations/client.py">confirm_atlassian_forge_pending_pairing</a>(...) -> JiraSiteResponse</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from islo import Islo
+from islo.environment import IsloEnvironment
+
+client = Islo(
+    api_key="<token>",
+    api_version="<X-Islo-Api-Version>",
+    environment=IsloEnvironment.PRODUCTION,
+)
+
+client.integrations.confirm_atlassian_forge_pending_pairing(
+    pairing_id="pairing_id",
 )
 
 ```
@@ -13424,7 +13890,7 @@ client.integrations.confirm_atlassian_forge_pair_code(
 <dl>
 <dd>
 
-**request:** `JiraPairCodeRequest` 
+**request:** `JiraPendingRequest` 
     
 </dd>
 </dl>
@@ -13444,7 +13910,7 @@ client.integrations.confirm_atlassian_forge_pair_code(
 </dl>
 </details>
 
-<details><summary><code>client.integrations.<a href="src/islo/integrations/client.py">preview_atlassian_forge_pair_code</a>(...) -> JiraPairPreviewResponse</code></summary>
+<details><summary><code>client.integrations.<a href="src/islo/integrations/client.py">preview_atlassian_forge_pending_pairing</a>(...) -> JiraTenantPairPreviewResponse</code></summary>
 <dl>
 <dd>
 
@@ -13466,8 +13932,8 @@ client = Islo(
     environment=IsloEnvironment.PRODUCTION,
 )
 
-client.integrations.preview_atlassian_forge_pair_code(
-    code="code",
+client.integrations.preview_atlassian_forge_pending_pairing(
+    pairing_id="pairing_id",
 )
 
 ```
@@ -13484,7 +13950,7 @@ client.integrations.preview_atlassian_forge_pair_code(
 <dl>
 <dd>
 
-**request:** `JiraPairCodeRequest` 
+**request:** `JiraPendingRequest` 
     
 </dd>
 </dl>
@@ -18426,7 +18892,7 @@ client.tenants.list_tenant_user_identifiers(
 </details>
 
 ## Views
-<details><summary><code>client.views.<a href="src/islo/views/client.py">list_views</a>(...) -> ListPageViewResponse</code></summary>
+<details><summary><code>client.views.<a href="src/islo/views/client.py">list_views</a>(...) -> ListPageViewListItem</code></summary>
 <dl>
 <dd>
 
@@ -18994,6 +19460,75 @@ client.views.view_content(
 <dd>
 
 **revision:** `int` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.views.<a href="src/islo/views/client.py">pin_view</a>(...) -> ViewPinResponse</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from islo import Islo
+from islo.environment import IsloEnvironment
+
+client = Islo(
+    api_key="<token>",
+    api_version="<X-Islo-Api-Version>",
+    environment=IsloEnvironment.PRODUCTION,
+)
+
+client.views.pin_view(
+    view="view",
+    pinned=True,
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**view:** `str` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**pinned:** `bool` 
     
 </dd>
 </dl>

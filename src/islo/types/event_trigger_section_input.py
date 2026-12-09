@@ -6,12 +6,11 @@ import typing
 
 import pydantic
 from ..core.pydantic_utilities import UniversalBaseModel, update_forward_refs
-from .event_trigger_section_input_event import EventTriggerSectionInputEvent
 from .trigger_path_binding import TriggerPathBinding
 
 
 class EventTriggerSectionInput(UniversalBaseModel):
-    event: EventTriggerSectionInputEvent
+    event: str
     filters: typing.Optional[typing.List["LineConditionInput"]] = None
     id: typing.Optional[str] = None
     lines: typing.Optional[typing.List[str]] = None
