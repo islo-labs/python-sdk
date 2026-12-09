@@ -7,10 +7,12 @@ import pydantic
 from ..core.pydantic_utilities import UniversalBaseModel
 from .artifact_summary import ArtifactSummary
 from .line_run_actor import LineRunActor
+from .line_run_error import LineRunError
 from .line_run_failure import LineRunFailure
 from .line_run_open_question import LineRunOpenQuestion
 from .line_run_stage_summary import LineRunStageSummary
 from .line_run_stop import LineRunStop
+from .line_run_summary_attention import LineRunSummaryAttention
 from .manager_turn_summary import ManagerTurnSummary
 from .run_collaborator import RunCollaborator
 from .src_lines_schemas_runs_trigger_summary import SrcLinesSchemasRunsTriggerSummary
@@ -21,11 +23,14 @@ from .waiting_machine import WaitingMachine
 class LineRunSummary(UniversalBaseModel):
     artifact_count: typing.Optional[int] = None
     artifacts: typing.Optional[typing.List[ArtifactSummary]] = None
+    attention: typing.Optional[LineRunSummaryAttention] = None
     completed_at: typing.Optional[dt.datetime] = None
     compute_cost_cents: typing.Optional[int] = None
     cost_rated_at: typing.Optional[dt.datetime] = None
     created_at: dt.datetime
+    error: typing.Optional[LineRunError] = None
     error_message: typing.Optional[str] = None
+    error_summary: typing.Optional[str] = None
     factory_id: typing.Optional[str] = None
     factory_name: typing.Optional[str] = None
     failure: typing.Optional[LineRunFailure] = None
@@ -36,7 +41,9 @@ class LineRunSummary(UniversalBaseModel):
     manager_turns: typing.Optional[typing.List[ManagerTurnSummary]] = None
     name: str
     open_question: typing.Optional[LineRunOpenQuestion] = None
+    outcome: typing.Optional[str] = None
     owners: typing.Optional[typing.List[RunCollaborator]] = None
+    park_kind: typing.Optional[str] = None
     region: typing.Optional[str] = None
     run_as: typing.Optional[UserRef] = None
     run_params: typing.Optional[typing.Dict[str, typing.Any]] = None
@@ -44,6 +51,7 @@ class LineRunSummary(UniversalBaseModel):
     started_at: typing.Optional[dt.datetime] = None
     status: str
     stop: typing.Optional[LineRunStop] = None
+    stop_reason: typing.Optional[str] = None
     total_cost_cents: typing.Optional[int] = None
     trigger: SrcLinesSchemasRunsTriggerSummary
     triggered_by_actor: typing.Optional[LineRunActor] = None

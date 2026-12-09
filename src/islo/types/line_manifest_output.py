@@ -6,6 +6,7 @@ import typing
 
 import pydantic
 from ..core.pydantic_utilities import UniversalBaseModel, update_forward_refs
+from .event_signal_output import EventSignalOutput
 from .line_agent_config import LineAgentConfig
 from .line_limits_output import LineLimitsOutput
 from .line_manager_config import LineManagerConfig
@@ -32,6 +33,7 @@ class LineManifestOutput(UniversalBaseModel):
     Member UUID for automatic runs; omitted means tenant context. Only an authenticated member may select themselves. Manual human runs use the initiating member.
     """
 
+    signals: typing.Optional[typing.List[EventSignalOutput]] = None
     stages: typing.List[LineStage]
     transitions: typing.Optional[typing.List[LineManifestOutputTransitionsItem]] = None
     trigger: typing.Optional[LineManifestOutputTrigger] = None

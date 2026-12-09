@@ -13,11 +13,13 @@ from .environment import IsloEnvironment
 if typing.TYPE_CHECKING:
     from .agents.client import AgentsClient, AsyncAgentsClient
     from .byo.client import AsyncByoClient, ByoClient
+    from .changes.client import AsyncChangesClient, ChangesClient
     from .cloud_roles.client import AsyncCloudRolesClient, CloudRolesClient
     from .compute_events.client import AsyncComputeEventsClient, ComputeEventsClient
     from .container_registries.client import AsyncContainerRegistriesClient, ContainerRegistriesClient
     from .credits.client import AsyncCreditsClient, CreditsClient
     from .environments.client import AsyncEnvironmentsClient, EnvironmentsClient
+    from .events.client import AsyncEventsClient, EventsClient
     from .factories.client import AsyncFactoriesClient, FactoriesClient
     from .factory.client import AsyncFactoryClient, FactoryClient
     from .gateway_profiles.client import AsyncGatewayProfilesClient, GatewayProfilesClient
@@ -125,6 +127,8 @@ class BaseIslo:
         self._environments: typing.Optional[EnvironmentsClient] = None
         self._factories: typing.Optional[FactoriesClient] = None
         self._agents: typing.Optional[AgentsClient] = None
+        self._changes: typing.Optional[ChangesClient] = None
+        self._events: typing.Optional[EventsClient] = None
         self._machines: typing.Optional[MachinesClient] = None
         self._factory: typing.Optional[FactoryClient] = None
         self._gateway_profiles: typing.Optional[GatewayProfilesClient] = None
@@ -205,6 +209,22 @@ class BaseIslo:
 
             self._agents = AgentsClient(client_wrapper=self._client_wrapper)
         return self._agents
+
+    @property
+    def changes(self):
+        if self._changes is None:
+            from .changes.client import ChangesClient  # noqa: E402
+
+            self._changes = ChangesClient(client_wrapper=self._client_wrapper)
+        return self._changes
+
+    @property
+    def events(self):
+        if self._events is None:
+            from .events.client import EventsClient  # noqa: E402
+
+            self._events = EventsClient(client_wrapper=self._client_wrapper)
+        return self._events
 
     @property
     def machines(self):
@@ -444,6 +464,8 @@ class AsyncBaseIslo:
         self._environments: typing.Optional[AsyncEnvironmentsClient] = None
         self._factories: typing.Optional[AsyncFactoriesClient] = None
         self._agents: typing.Optional[AsyncAgentsClient] = None
+        self._changes: typing.Optional[AsyncChangesClient] = None
+        self._events: typing.Optional[AsyncEventsClient] = None
         self._machines: typing.Optional[AsyncMachinesClient] = None
         self._factory: typing.Optional[AsyncFactoryClient] = None
         self._gateway_profiles: typing.Optional[AsyncGatewayProfilesClient] = None
@@ -524,6 +546,22 @@ class AsyncBaseIslo:
 
             self._agents = AsyncAgentsClient(client_wrapper=self._client_wrapper)
         return self._agents
+
+    @property
+    def changes(self):
+        if self._changes is None:
+            from .changes.client import AsyncChangesClient  # noqa: E402
+
+            self._changes = AsyncChangesClient(client_wrapper=self._client_wrapper)
+        return self._changes
+
+    @property
+    def events(self):
+        if self._events is None:
+            from .events.client import AsyncEventsClient  # noqa: E402
+
+            self._events = AsyncEventsClient(client_wrapper=self._client_wrapper)
+        return self._events
 
     @property
     def machines(self):

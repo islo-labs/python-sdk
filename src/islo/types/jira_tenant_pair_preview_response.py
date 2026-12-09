@@ -4,9 +4,12 @@ import typing
 
 import pydantic
 from ..core.pydantic_utilities import UniversalBaseModel
+from .jira_pair_code_state import JiraPairCodeState
 
 
-class JiraPairCodeRequest(UniversalBaseModel):
-    code: str
+class JiraTenantPairPreviewResponse(UniversalBaseModel):
+    hostname: str
+    state: JiraPairCodeState
+    workspace_name: str
 
     model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)

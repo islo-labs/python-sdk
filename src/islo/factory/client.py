@@ -11,6 +11,7 @@ from ..types.facets_response import FacetsResponse
 from ..types.line_choice_question import LineChoiceQuestion
 from ..types.line_manifest_input import LineManifestInput
 from ..types.line_response import LineResponse
+from ..types.line_run_control_request_outcome import LineRunControlRequestOutcome
 from ..types.line_run_conversation import LineRunConversation
 from ..types.line_run_debug_response import LineRunDebugResponse
 from ..types.line_run_detail import LineRunDetail
@@ -484,6 +485,39 @@ class FactoryClient:
         )
         return _response.data
 
+    def stop_factory_chat_reply(
+        self, run_id: str, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> LineRunConversation:
+        """
+        Parameters
+        ----------
+        run_id : str
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        LineRunConversation
+            Successful Response
+
+        Examples
+        --------
+        from islo import Islo
+        from islo.environment import IsloEnvironment
+
+        client = Islo(
+            "2026-09-15",
+            api_key="YOUR_API_KEY",
+            environment=IsloEnvironment.PRODUCTION,
+        )
+        client.factory.stop_factory_chat_reply(
+            run_id="run_id",
+        )
+        """
+        _response = self._raw_client.stop_factory_chat_reply(run_id, request_options=request_options)
+        return _response.data
+
     def get_my_tenant_line_run_membership(
         self, run_id: str, *, request_options: typing.Optional[RequestOptions] = None
     ) -> CollaboratorMembership:
@@ -897,6 +931,7 @@ class FactoryClient:
         self,
         run_id: str,
         *,
+        outcome: typing.Optional[LineRunControlRequestOutcome] = OMIT,
         reason: typing.Optional[str] = OMIT,
         skip_current_stage: typing.Optional[bool] = OMIT,
         stage_name: typing.Optional[str] = OMIT,
@@ -906,6 +941,8 @@ class FactoryClient:
         Parameters
         ----------
         run_id : str
+
+        outcome : typing.Optional[LineRunControlRequestOutcome]
 
         reason : typing.Optional[str]
 
@@ -937,6 +974,7 @@ class FactoryClient:
         """
         _response = self._raw_client.stop_factory_line_run(
             run_id,
+            outcome=outcome,
             reason=reason,
             skip_current_stage=skip_current_stage,
             stage_name=stage_name,
@@ -2029,6 +2067,47 @@ class AsyncFactoryClient:
         )
         return _response.data
 
+    async def stop_factory_chat_reply(
+        self, run_id: str, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> LineRunConversation:
+        """
+        Parameters
+        ----------
+        run_id : str
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        LineRunConversation
+            Successful Response
+
+        Examples
+        --------
+        import asyncio
+
+        from islo import AsyncIslo
+        from islo.environment import IsloEnvironment
+
+        client = AsyncIslo(
+            "2026-09-15",
+            api_key="YOUR_API_KEY",
+            environment=IsloEnvironment.PRODUCTION,
+        )
+
+
+        async def main() -> None:
+            await client.factory.stop_factory_chat_reply(
+                run_id="run_id",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.stop_factory_chat_reply(run_id, request_options=request_options)
+        return _response.data
+
     async def get_my_tenant_line_run_membership(
         self, run_id: str, *, request_options: typing.Optional[RequestOptions] = None
     ) -> CollaboratorMembership:
@@ -2506,6 +2585,7 @@ class AsyncFactoryClient:
         self,
         run_id: str,
         *,
+        outcome: typing.Optional[LineRunControlRequestOutcome] = OMIT,
         reason: typing.Optional[str] = OMIT,
         skip_current_stage: typing.Optional[bool] = OMIT,
         stage_name: typing.Optional[str] = OMIT,
@@ -2515,6 +2595,8 @@ class AsyncFactoryClient:
         Parameters
         ----------
         run_id : str
+
+        outcome : typing.Optional[LineRunControlRequestOutcome]
 
         reason : typing.Optional[str]
 
@@ -2554,6 +2636,7 @@ class AsyncFactoryClient:
         """
         _response = await self._raw_client.stop_factory_line_run(
             run_id,
+            outcome=outcome,
             reason=reason,
             skip_current_stage=skip_current_stage,
             stage_name=stage_name,

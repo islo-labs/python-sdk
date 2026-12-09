@@ -8,6 +8,7 @@ from ..core.pydantic_utilities import UniversalBaseModel
 
 
 class PendingLineRun(UniversalBaseModel):
+    error_summary: typing.Optional[str] = None
     factory_key: str
     name: str
     run_id: str

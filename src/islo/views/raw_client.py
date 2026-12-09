@@ -13,13 +13,14 @@ from ..core.pydantic_utilities import parse_obj_as
 from ..core.request_options import RequestOptions
 from ..core.serialization import convert_and_respect_annotation_metadata
 from ..errors.unprocessable_entity_error import UnprocessableEntityError
-from ..types.list_page_view_response import ListPageViewResponse
+from ..types.list_page_view_list_item import ListPageViewListItem
 from ..types.view_api_confirm_method import ViewApiConfirmMethod
 from ..types.view_api_result import ViewApiResult
 from ..types.view_bundle import ViewBundle
 from ..types.view_configuration import ViewConfiguration
 from ..types.view_content import ViewContent
 from ..types.view_contract import ViewContract
+from ..types.view_pin_response import ViewPinResponse
 from ..types.view_response import ViewResponse
 from .types.request_view_api_response import RequestViewApiResponse
 from .types.view_api_request_method import ViewApiRequestMethod
@@ -40,7 +41,7 @@ class RawViewsClient:
         cursor: typing.Optional[str] = None,
         sort: typing.Optional[str] = None,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> HttpResponse[ListPageViewResponse]:
+    ) -> HttpResponse[ListPageViewListItem]:
         """
         Parameters
         ----------
@@ -55,7 +56,7 @@ class RawViewsClient:
 
         Returns
         -------
-        HttpResponse[ListPageViewResponse]
+        HttpResponse[ListPageViewListItem]
             Successful Response
         """
         _response = self._client_wrapper.httpx_client.request(
@@ -72,9 +73,9 @@ class RawViewsClient:
         try:
             if 200 <= _response.status_code < 300:
                 _data = typing.cast(
-                    ListPageViewResponse,
+                    ListPageViewListItem,
                     parse_obj_as(
-                        type_=ListPageViewResponse,  # type: ignore
+                        type_=ListPageViewListItem,  # type: ignore
                         object_=_response.json(),
                     ),
                 )
@@ -527,6 +528,67 @@ class RawViewsClient:
             )
         raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
 
+    def pin_view(
+        self, view: str, *, pinned: bool, request_options: typing.Optional[RequestOptions] = None
+    ) -> HttpResponse[ViewPinResponse]:
+        """
+        Parameters
+        ----------
+        view : str
+
+        pinned : bool
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        HttpResponse[ViewPinResponse]
+            Successful Response
+        """
+        _response = self._client_wrapper.httpx_client.request(
+            f"views/{encode_path_param(view)}/pin",
+            base_url=self._client_wrapper.get_environment().control,
+            method="PATCH",
+            json={
+                "pinned": pinned,
+            },
+            headers={
+                "content-type": "application/json",
+            },
+            request_options=request_options,
+            omit=OMIT,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    ViewPinResponse,
+                    parse_obj_as(
+                        type_=ViewPinResponse,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return HttpResponse(response=_response, data=_data)
+            if _response.status_code == 422:
+                raise UnprocessableEntityError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
     def publish_view(
         self,
         view: str,
@@ -910,7 +972,7 @@ class AsyncRawViewsClient:
         cursor: typing.Optional[str] = None,
         sort: typing.Optional[str] = None,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> AsyncHttpResponse[ListPageViewResponse]:
+    ) -> AsyncHttpResponse[ListPageViewListItem]:
         """
         Parameters
         ----------
@@ -925,7 +987,7 @@ class AsyncRawViewsClient:
 
         Returns
         -------
-        AsyncHttpResponse[ListPageViewResponse]
+        AsyncHttpResponse[ListPageViewListItem]
             Successful Response
         """
         _response = await self._client_wrapper.httpx_client.request(
@@ -942,9 +1004,9 @@ class AsyncRawViewsClient:
         try:
             if 200 <= _response.status_code < 300:
                 _data = typing.cast(
-                    ListPageViewResponse,
+                    ListPageViewListItem,
                     parse_obj_as(
-                        type_=ListPageViewResponse,  # type: ignore
+                        type_=ListPageViewListItem,  # type: ignore
                         object_=_response.json(),
                     ),
                 )
@@ -1377,6 +1439,67 @@ class AsyncRawViewsClient:
                     ViewContent,
                     parse_obj_as(
                         type_=ViewContent,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return AsyncHttpResponse(response=_response, data=_data)
+            if _response.status_code == 422:
+                raise UnprocessableEntityError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    async def pin_view(
+        self, view: str, *, pinned: bool, request_options: typing.Optional[RequestOptions] = None
+    ) -> AsyncHttpResponse[ViewPinResponse]:
+        """
+        Parameters
+        ----------
+        view : str
+
+        pinned : bool
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        AsyncHttpResponse[ViewPinResponse]
+            Successful Response
+        """
+        _response = await self._client_wrapper.httpx_client.request(
+            f"views/{encode_path_param(view)}/pin",
+            base_url=self._client_wrapper.get_environment().control,
+            method="PATCH",
+            json={
+                "pinned": pinned,
+            },
+            headers={
+                "content-type": "application/json",
+            },
+            request_options=request_options,
+            omit=OMIT,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    ViewPinResponse,
+                    parse_obj_as(
+                        type_=ViewPinResponse,  # type: ignore
                         object_=_response.json(),
                     ),
                 )

@@ -8,7 +8,6 @@ from .jira_site_selector_kind import JiraSiteSelectorKind
 
 
 class JiraSiteSelector(UniversalBaseModel):
-    actors: typing.Optional[typing.List[str]] = None
     cloud_id: typing.Optional[str] = None
     issue_types: typing.Optional[typing.List[str]] = None
     kind: typing.Optional[JiraSiteSelectorKind] = None

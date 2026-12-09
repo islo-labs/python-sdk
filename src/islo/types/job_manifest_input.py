@@ -4,6 +4,7 @@ import typing
 
 import pydantic
 from ..core.pydantic_utilities import UniversalBaseModel
+from .event_declaration import EventDeclaration
 from .job_output_spec import JobOutputSpec
 from .job_section import JobSection
 from .run_section_input import RunSectionInput
@@ -16,6 +17,7 @@ class JobManifestInput(UniversalBaseModel):
     Full job.toml manifest (TOML or JSON authoring; stored as JSON).
     """
 
+    emits: typing.Optional[typing.Dict[str, EventDeclaration]] = None
     job: JobSection
     outputs: typing.Optional[typing.Dict[str, typing.Optional[JobOutputSpec]]] = pydantic.Field(default=None)
     """

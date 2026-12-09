@@ -9,6 +9,7 @@ from ..core.pydantic_utilities import UniversalBaseModel
 
 class LatestLineRunSummary(UniversalBaseModel):
     created_at: dt.datetime
+    error_summary: typing.Optional[str] = None
     line_id: str
     line_name: str
     status: str

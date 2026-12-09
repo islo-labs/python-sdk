@@ -13,7 +13,10 @@ from .agentic_transition_output_instructions import AgenticTransitionOutputInstr
 from .conditional_transition_output_from import ConditionalTransitionOutputFrom
 from .conditional_transition_output_params_value import ConditionalTransitionOutputParamsValue
 from .conditional_transition_output_to import ConditionalTransitionOutputTo
+from .event_match_output import EventMatchOutput
 from .transition_target import TransitionTarget
+from .wait_transition_output_params_value import WaitTransitionOutputParamsValue
+from .wait_transition_output_timeout import WaitTransitionOutputTimeout
 
 
 class LineManifestOutputTransitionsItem_Agentic(UniversalBaseModel):
@@ -44,8 +47,27 @@ class LineManifestOutputTransitionsItem_Conditional(UniversalBaseModel):
     model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)
 
 
+class LineManifestOutputTransitionsItem_Wait(UniversalBaseModel):
+    type: typing.Literal["wait"] = "wait"
+    event_param: typing.Optional[str] = None
+    for_: typing_extensions.Annotated[EventMatchOutput, FieldMetadata(alias="for"), pydantic.Field(alias="for")]
+    from_: typing_extensions.Annotated[str, FieldMetadata(alias="from"), pydantic.Field(alias="from")]
+    id: str
+    on_event: str
+    on_timeout: str
+    params: typing.Optional[typing.Dict[str, WaitTransitionOutputParamsValue]] = None
+    timeout: WaitTransitionOutputTimeout
+    when: typing.Optional["LineConditionOutput"] = None
+
+    model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)
+
+
 LineManifestOutputTransitionsItem = typing_extensions.Annotated[
-    typing.Union[LineManifestOutputTransitionsItem_Agentic, LineManifestOutputTransitionsItem_Conditional],
+    typing.Union[
+        LineManifestOutputTransitionsItem_Agentic,
+        LineManifestOutputTransitionsItem_Conditional,
+        LineManifestOutputTransitionsItem_Wait,
+    ],
     pydantic.Field(discriminator="type"),
 ]
 from .compound_condition_output import CompoundConditionOutput  # noqa: E402, I001
@@ -54,6 +76,12 @@ from .not_condition_output import NotConditionOutput  # noqa: E402, I001
 
 update_forward_refs(
     LineManifestOutputTransitionsItem_Conditional,
+    CompoundConditionOutput=CompoundConditionOutput,
+    LineConditionOutput=LineConditionOutput,
+    NotConditionOutput=NotConditionOutput,
+)
+update_forward_refs(
+    LineManifestOutputTransitionsItem_Wait,
     CompoundConditionOutput=CompoundConditionOutput,
     LineConditionOutput=LineConditionOutput,
     NotConditionOutput=NotConditionOutput,

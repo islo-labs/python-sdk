@@ -5,13 +5,14 @@ import typing
 
 from ..core.client_wrapper import AsyncClientWrapper, SyncClientWrapper
 from ..core.request_options import RequestOptions
-from ..types.list_page_view_response import ListPageViewResponse
+from ..types.list_page_view_list_item import ListPageViewListItem
 from ..types.view_api_confirm_method import ViewApiConfirmMethod
 from ..types.view_api_result import ViewApiResult
 from ..types.view_bundle import ViewBundle
 from ..types.view_configuration import ViewConfiguration
 from ..types.view_content import ViewContent
 from ..types.view_contract import ViewContract
+from ..types.view_pin_response import ViewPinResponse
 from ..types.view_response import ViewResponse
 from .raw_client import AsyncRawViewsClient, RawViewsClient
 from .types.request_view_api_response import RequestViewApiResponse
@@ -43,7 +44,7 @@ class ViewsClient:
         cursor: typing.Optional[str] = None,
         sort: typing.Optional[str] = None,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> ListPageViewResponse:
+    ) -> ListPageViewListItem:
         """
         Parameters
         ----------
@@ -58,7 +59,7 @@ class ViewsClient:
 
         Returns
         -------
-        ListPageViewResponse
+        ListPageViewListItem
             Successful Response
 
         Examples
@@ -362,6 +363,42 @@ class ViewsClient:
         _response = self._raw_client.view_content(
             view, publication_id=publication_id, revision=revision, request_options=request_options
         )
+        return _response.data
+
+    def pin_view(
+        self, view: str, *, pinned: bool, request_options: typing.Optional[RequestOptions] = None
+    ) -> ViewPinResponse:
+        """
+        Parameters
+        ----------
+        view : str
+
+        pinned : bool
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        ViewPinResponse
+            Successful Response
+
+        Examples
+        --------
+        from islo import Islo
+        from islo.environment import IsloEnvironment
+
+        client = Islo(
+            "2026-09-15",
+            api_key="YOUR_API_KEY",
+            environment=IsloEnvironment.PRODUCTION,
+        )
+        client.views.pin_view(
+            view="view",
+            pinned=True,
+        )
+        """
+        _response = self._raw_client.pin_view(view, pinned=pinned, request_options=request_options)
         return _response.data
 
     def publish_view(
@@ -689,7 +726,7 @@ class AsyncViewsClient:
         cursor: typing.Optional[str] = None,
         sort: typing.Optional[str] = None,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> ListPageViewResponse:
+    ) -> ListPageViewListItem:
         """
         Parameters
         ----------
@@ -704,7 +741,7 @@ class AsyncViewsClient:
 
         Returns
         -------
-        ListPageViewResponse
+        ListPageViewListItem
             Successful Response
 
         Examples
@@ -1074,6 +1111,50 @@ class AsyncViewsClient:
         _response = await self._raw_client.view_content(
             view, publication_id=publication_id, revision=revision, request_options=request_options
         )
+        return _response.data
+
+    async def pin_view(
+        self, view: str, *, pinned: bool, request_options: typing.Optional[RequestOptions] = None
+    ) -> ViewPinResponse:
+        """
+        Parameters
+        ----------
+        view : str
+
+        pinned : bool
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        ViewPinResponse
+            Successful Response
+
+        Examples
+        --------
+        import asyncio
+
+        from islo import AsyncIslo
+        from islo.environment import IsloEnvironment
+
+        client = AsyncIslo(
+            "2026-09-15",
+            api_key="YOUR_API_KEY",
+            environment=IsloEnvironment.PRODUCTION,
+        )
+
+
+        async def main() -> None:
+            await client.views.pin_view(
+                view="view",
+                pinned=True,
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.pin_view(view, pinned=pinned, request_options=request_options)
         return _response.data
 
     async def publish_view(

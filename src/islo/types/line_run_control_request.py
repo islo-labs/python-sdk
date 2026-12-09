@@ -4,9 +4,11 @@ import typing
 
 import pydantic
 from ..core.pydantic_utilities import UniversalBaseModel
+from .line_run_control_request_outcome import LineRunControlRequestOutcome
 
 
 class LineRunControlRequest(UniversalBaseModel):
+    outcome: typing.Optional[LineRunControlRequestOutcome] = None
     reason: typing.Optional[str] = None
     skip_current_stage: typing.Optional[bool] = None
     stage_name: typing.Optional[str] = None

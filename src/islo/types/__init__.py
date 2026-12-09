@@ -116,6 +116,14 @@ if typing.TYPE_CHECKING:
     from .byo_source_kind import ByoSourceKind
     from .byo_status_response import ByoStatusResponse
     from .canvas_sandbox_ref import CanvasSandboxRef
+    from .change_correlation_key import ChangeCorrelationKey
+    from .change_correlation_key_kind import ChangeCorrelationKeyKind
+    from .change_intent import ChangeIntent
+    from .change_intent_source import ChangeIntentSource
+    from .change_link import ChangeLink
+    from .change_link_kind import ChangeLinkKind
+    from .change_phase import ChangePhase
+    from .change_repository import ChangeRepository
     from .chat_attachment import ChatAttachment
     from .chat_attachment_reference import ChatAttachmentReference
     from .chat_line_run import ChatLineRun
@@ -237,17 +245,30 @@ if typing.TYPE_CHECKING:
     from .environment_variable_input_placement import EnvironmentVariableInputPlacement
     from .error_code import ErrorCode
     from .error_response import ErrorResponse
+    from .event_actor import EventActor
+    from .event_declaration import EventDeclaration
+    from .event_match_input import EventMatchInput
+    from .event_match_output import EventMatchOutput
+    from .event_provenance import EventProvenance
+    from .event_signal_input import EventSignalInput
+    from .event_signal_input_delivery import EventSignalInputDelivery
+    from .event_signal_output import EventSignalOutput
+    from .event_signal_output_delivery import EventSignalOutputDelivery
     from .event_trigger_section_input import EventTriggerSectionInput
-    from .event_trigger_section_input_event import EventTriggerSectionInputEvent
     from .event_trigger_section_output import EventTriggerSectionOutput
-    from .event_trigger_section_output_event import EventTriggerSectionOutputEvent
+    from .event_wait_summary import EventWaitSummary
+    from .event_wait_summary_status import EventWaitSummaryStatus
     from .exec_request import ExecRequest
     from .exec_response import ExecResponse
     from .exec_result import ExecResult
     from .exec_result_response import ExecResultResponse
     from .exec_step import ExecStep
+    from .external_event_actor import ExternalEventActor
+    from .external_event_actor_kind import ExternalEventActorKind
+    from .external_event_actor_type import ExternalEventActorType
     from .facets_response import FacetsResponse
     from .factory_agent_turn_response import FactoryAgentTurnResponse
+    from .factory_change_state import FactoryChangeState
     from .factory_failure_code import FactoryFailureCode
     from .factory_failure_domain import FactoryFailureDomain
     from .factory_metrics_response import FactoryMetricsResponse
@@ -411,19 +432,23 @@ if typing.TYPE_CHECKING:
         IntegrationTriggerSectionOutputSelector_Slack,
     )
     from .ip_allowlist_verifier import IpAllowlistVerifier
+    from .islo_cloud_event_output import IsloCloudEventOutput
+    from .islo_cloud_event_output_datacontenttype import IsloCloudEventOutputDatacontenttype
+    from .islo_cloud_event_output_specversion import IsloCloudEventOutputSpecversion
     from .islo_error_code import IsloErrorCode
     from .islo_knowledge_item_external_ref import IsloKnowledgeItemExternalRef
     from .islo_knowledge_item_external_ref_kind import IsloKnowledgeItemExternalRefKind
     from .jira_external_ref import JiraExternalRef
     from .jira_forge_connect_response import JiraForgeConnectResponse
+    from .jira_generated_code_response import JiraGeneratedCodeResponse
     from .jira_installation_state import JiraInstallationState
-    from .jira_pair_code_request import JiraPairCodeRequest
     from .jira_pair_code_state import JiraPairCodeState
-    from .jira_pair_preview_response import JiraPairPreviewResponse
+    from .jira_pending_request import JiraPendingRequest
     from .jira_site_disconnect_response import JiraSiteDisconnectResponse
     from .jira_site_response import JiraSiteResponse
     from .jira_site_selector import JiraSiteSelector
     from .jira_site_selector_kind import JiraSiteSelectorKind
+    from .jira_tenant_pair_preview_response import JiraTenantPairPreviewResponse
     from .job_deploy_request import JobDeployRequest
     from .job_list_item import JobListItem
     from .job_manifest_input import JobManifestInput
@@ -567,6 +592,7 @@ if typing.TYPE_CHECKING:
         LineManifestInputTransitionsItem,
         LineManifestInputTransitionsItem_Agentic,
         LineManifestInputTransitionsItem_Conditional,
+        LineManifestInputTransitionsItem_Wait,
     )
     from .line_manifest_input_trigger import (
         LineManifestInputTrigger,
@@ -590,6 +616,7 @@ if typing.TYPE_CHECKING:
         LineManifestOutputTransitionsItem,
         LineManifestOutputTransitionsItem_Agentic,
         LineManifestOutputTransitionsItem_Conditional,
+        LineManifestOutputTransitionsItem_Wait,
     )
     from .line_manifest_output_trigger import (
         LineManifestOutputTrigger,
@@ -622,6 +649,7 @@ if typing.TYPE_CHECKING:
     from .line_run_actor_type import LineRunActorType
     from .line_run_ask_request import LineRunAskRequest
     from .line_run_control_request import LineRunControlRequest
+    from .line_run_control_request_outcome import LineRunControlRequestOutcome
     from .line_run_conversation import LineRunConversation
     from .line_run_conversation_composer import (
         LineRunConversationComposer,
@@ -647,6 +675,8 @@ if typing.TYPE_CHECKING:
     from .line_run_debug_stage import LineRunDebugStage
     from .line_run_debug_step import LineRunDebugStep
     from .line_run_detail import LineRunDetail
+    from .line_run_detail_attention import LineRunDetailAttention
+    from .line_run_error import LineRunError
     from .line_run_failure import LineRunFailure
     from .line_run_failure_summary import LineRunFailureSummary
     from .line_run_message_accepted import LineRunMessageAccepted
@@ -670,6 +700,7 @@ if typing.TYPE_CHECKING:
     from .line_run_stop_actor import LineRunStopActor
     from .line_run_stop_actor_kind import LineRunStopActorKind
     from .line_run_summary import LineRunSummary
+    from .line_run_summary_attention import LineRunSummaryAttention
     from .line_run_version_response import LineRunVersionResponse
     from .line_schedule_response import LineScheduleResponse
     from .line_schedule_update import LineScheduleUpdate
@@ -753,7 +784,7 @@ if typing.TYPE_CHECKING:
     from .list_page_template_list_item import ListPageTemplateListItem
     from .list_page_trigger_catalog_item import ListPageTriggerCatalogItem
     from .list_page_user_identifier_response import ListPageUserIdentifierResponse
-    from .list_page_view_response import ListPageViewResponse
+    from .list_page_view_list_item import ListPageViewListItem
     from .list_sessions_response import ListSessionsResponse
     from .literal_binding import LiteralBinding
     from .machine_activity import MachineActivity
@@ -1050,8 +1081,28 @@ if typing.TYPE_CHECKING:
     from .view_content import ViewContent
     from .view_contract import ViewContract
     from .view_contract_contract import ViewContractContract
+    from .view_list_item import ViewListItem
+    from .view_pin_response import ViewPinResponse
     from .view_receipt import ViewReceipt
     from .view_response import ViewResponse
+    from .wait_transition_input import WaitTransitionInput
+    from .wait_transition_input_params_value import (
+        WaitTransitionInputParamsValue,
+        WaitTransitionInputParamsValue_Failure,
+        WaitTransitionInputParamsValue_Input,
+        WaitTransitionInputParamsValue_Literal,
+        WaitTransitionInputParamsValue_Output,
+    )
+    from .wait_transition_input_timeout import WaitTransitionInputTimeout
+    from .wait_transition_output import WaitTransitionOutput
+    from .wait_transition_output_params_value import (
+        WaitTransitionOutputParamsValue,
+        WaitTransitionOutputParamsValue_Failure,
+        WaitTransitionOutputParamsValue_Input,
+        WaitTransitionOutputParamsValue_Literal,
+        WaitTransitionOutputParamsValue_Output,
+    )
+    from .wait_transition_output_timeout import WaitTransitionOutputTimeout
     from .waiting_machine import WaitingMachine
     from .waiting_machine_published_level import WaitingMachinePublishedLevel
     from .waiting_machine_reason import WaitingMachineReason
@@ -1167,6 +1218,14 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ByoSourceKind": ".byo_source_kind",
     "ByoStatusResponse": ".byo_status_response",
     "CanvasSandboxRef": ".canvas_sandbox_ref",
+    "ChangeCorrelationKey": ".change_correlation_key",
+    "ChangeCorrelationKeyKind": ".change_correlation_key_kind",
+    "ChangeIntent": ".change_intent",
+    "ChangeIntentSource": ".change_intent_source",
+    "ChangeLink": ".change_link",
+    "ChangeLinkKind": ".change_link_kind",
+    "ChangePhase": ".change_phase",
+    "ChangeRepository": ".change_repository",
     "ChatAttachment": ".chat_attachment",
     "ChatAttachmentReference": ".chat_attachment_reference",
     "ChatLineRun": ".chat_line_run",
@@ -1278,17 +1337,30 @@ _dynamic_imports: typing.Dict[str, str] = {
     "EnvironmentVariableInputPlacement": ".environment_variable_input_placement",
     "ErrorCode": ".error_code",
     "ErrorResponse": ".error_response",
+    "EventActor": ".event_actor",
+    "EventDeclaration": ".event_declaration",
+    "EventMatchInput": ".event_match_input",
+    "EventMatchOutput": ".event_match_output",
+    "EventProvenance": ".event_provenance",
+    "EventSignalInput": ".event_signal_input",
+    "EventSignalInputDelivery": ".event_signal_input_delivery",
+    "EventSignalOutput": ".event_signal_output",
+    "EventSignalOutputDelivery": ".event_signal_output_delivery",
     "EventTriggerSectionInput": ".event_trigger_section_input",
-    "EventTriggerSectionInputEvent": ".event_trigger_section_input_event",
     "EventTriggerSectionOutput": ".event_trigger_section_output",
-    "EventTriggerSectionOutputEvent": ".event_trigger_section_output_event",
+    "EventWaitSummary": ".event_wait_summary",
+    "EventWaitSummaryStatus": ".event_wait_summary_status",
     "ExecRequest": ".exec_request",
     "ExecResponse": ".exec_response",
     "ExecResult": ".exec_result",
     "ExecResultResponse": ".exec_result_response",
     "ExecStep": ".exec_step",
+    "ExternalEventActor": ".external_event_actor",
+    "ExternalEventActorKind": ".external_event_actor_kind",
+    "ExternalEventActorType": ".external_event_actor_type",
     "FacetsResponse": ".facets_response",
     "FactoryAgentTurnResponse": ".factory_agent_turn_response",
+    "FactoryChangeState": ".factory_change_state",
     "FactoryFailureCode": ".factory_failure_code",
     "FactoryFailureDomain": ".factory_failure_domain",
     "FactoryMetricsResponse": ".factory_metrics_response",
@@ -1436,19 +1508,23 @@ _dynamic_imports: typing.Dict[str, str] = {
     "IntegrationTriggerSectionOutputSelector_Sentry": ".integration_trigger_section_output_selector",
     "IntegrationTriggerSectionOutputSelector_Slack": ".integration_trigger_section_output_selector",
     "IpAllowlistVerifier": ".ip_allowlist_verifier",
+    "IsloCloudEventOutput": ".islo_cloud_event_output",
+    "IsloCloudEventOutputDatacontenttype": ".islo_cloud_event_output_datacontenttype",
+    "IsloCloudEventOutputSpecversion": ".islo_cloud_event_output_specversion",
     "IsloErrorCode": ".islo_error_code",
     "IsloKnowledgeItemExternalRef": ".islo_knowledge_item_external_ref",
     "IsloKnowledgeItemExternalRefKind": ".islo_knowledge_item_external_ref_kind",
     "JiraExternalRef": ".jira_external_ref",
     "JiraForgeConnectResponse": ".jira_forge_connect_response",
+    "JiraGeneratedCodeResponse": ".jira_generated_code_response",
     "JiraInstallationState": ".jira_installation_state",
-    "JiraPairCodeRequest": ".jira_pair_code_request",
     "JiraPairCodeState": ".jira_pair_code_state",
-    "JiraPairPreviewResponse": ".jira_pair_preview_response",
+    "JiraPendingRequest": ".jira_pending_request",
     "JiraSiteDisconnectResponse": ".jira_site_disconnect_response",
     "JiraSiteResponse": ".jira_site_response",
     "JiraSiteSelector": ".jira_site_selector",
     "JiraSiteSelectorKind": ".jira_site_selector_kind",
+    "JiraTenantPairPreviewResponse": ".jira_tenant_pair_preview_response",
     "JobDeployRequest": ".job_deploy_request",
     "JobListItem": ".job_list_item",
     "JobManifestInput": ".job_manifest_input",
@@ -1583,6 +1659,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "LineManifestInputTransitionsItem": ".line_manifest_input_transitions_item",
     "LineManifestInputTransitionsItem_Agentic": ".line_manifest_input_transitions_item",
     "LineManifestInputTransitionsItem_Conditional": ".line_manifest_input_transitions_item",
+    "LineManifestInputTransitionsItem_Wait": ".line_manifest_input_transitions_item",
     "LineManifestInputTrigger": ".line_manifest_input_trigger",
     "LineManifestInputTrigger_Event": ".line_manifest_input_trigger",
     "LineManifestInputTrigger_IntegrationTrigger": ".line_manifest_input_trigger",
@@ -1600,6 +1677,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "LineManifestOutputTransitionsItem": ".line_manifest_output_transitions_item",
     "LineManifestOutputTransitionsItem_Agentic": ".line_manifest_output_transitions_item",
     "LineManifestOutputTransitionsItem_Conditional": ".line_manifest_output_transitions_item",
+    "LineManifestOutputTransitionsItem_Wait": ".line_manifest_output_transitions_item",
     "LineManifestOutputTrigger": ".line_manifest_output_trigger",
     "LineManifestOutputTrigger_Event": ".line_manifest_output_trigger",
     "LineManifestOutputTrigger_IntegrationTrigger": ".line_manifest_output_trigger",
@@ -1625,6 +1703,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "LineRunActorType": ".line_run_actor_type",
     "LineRunAskRequest": ".line_run_ask_request",
     "LineRunControlRequest": ".line_run_control_request",
+    "LineRunControlRequestOutcome": ".line_run_control_request_outcome",
     "LineRunConversation": ".line_run_conversation",
     "LineRunConversationComposer": ".line_run_conversation_composer",
     "LineRunConversationComposer_AwaitingAnswer": ".line_run_conversation_composer",
@@ -1646,6 +1725,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "LineRunDebugStage": ".line_run_debug_stage",
     "LineRunDebugStep": ".line_run_debug_step",
     "LineRunDetail": ".line_run_detail",
+    "LineRunDetailAttention": ".line_run_detail_attention",
+    "LineRunError": ".line_run_error",
     "LineRunFailure": ".line_run_failure",
     "LineRunFailureSummary": ".line_run_failure_summary",
     "LineRunMessageAccepted": ".line_run_message_accepted",
@@ -1667,6 +1748,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "LineRunStopActor": ".line_run_stop_actor",
     "LineRunStopActorKind": ".line_run_stop_actor_kind",
     "LineRunSummary": ".line_run_summary",
+    "LineRunSummaryAttention": ".line_run_summary_attention",
     "LineRunVersionResponse": ".line_run_version_response",
     "LineScheduleResponse": ".line_schedule_response",
     "LineScheduleUpdate": ".line_schedule_update",
@@ -1744,7 +1826,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ListPageTemplateListItem": ".list_page_template_list_item",
     "ListPageTriggerCatalogItem": ".list_page_trigger_catalog_item",
     "ListPageUserIdentifierResponse": ".list_page_user_identifier_response",
-    "ListPageViewResponse": ".list_page_view_response",
+    "ListPageViewListItem": ".list_page_view_list_item",
     "ListSessionsResponse": ".list_sessions_response",
     "LiteralBinding": ".literal_binding",
     "MachineActivity": ".machine_activity",
@@ -2027,8 +2109,24 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ViewContent": ".view_content",
     "ViewContract": ".view_contract",
     "ViewContractContract": ".view_contract_contract",
+    "ViewListItem": ".view_list_item",
+    "ViewPinResponse": ".view_pin_response",
     "ViewReceipt": ".view_receipt",
     "ViewResponse": ".view_response",
+    "WaitTransitionInput": ".wait_transition_input",
+    "WaitTransitionInputParamsValue": ".wait_transition_input_params_value",
+    "WaitTransitionInputParamsValue_Failure": ".wait_transition_input_params_value",
+    "WaitTransitionInputParamsValue_Input": ".wait_transition_input_params_value",
+    "WaitTransitionInputParamsValue_Literal": ".wait_transition_input_params_value",
+    "WaitTransitionInputParamsValue_Output": ".wait_transition_input_params_value",
+    "WaitTransitionInputTimeout": ".wait_transition_input_timeout",
+    "WaitTransitionOutput": ".wait_transition_output",
+    "WaitTransitionOutputParamsValue": ".wait_transition_output_params_value",
+    "WaitTransitionOutputParamsValue_Failure": ".wait_transition_output_params_value",
+    "WaitTransitionOutputParamsValue_Input": ".wait_transition_output_params_value",
+    "WaitTransitionOutputParamsValue_Literal": ".wait_transition_output_params_value",
+    "WaitTransitionOutputParamsValue_Output": ".wait_transition_output_params_value",
+    "WaitTransitionOutputTimeout": ".wait_transition_output_timeout",
     "WaitingMachine": ".waiting_machine",
     "WaitingMachinePublishedLevel": ".waiting_machine_published_level",
     "WaitingMachineReason": ".waiting_machine_reason",
@@ -2168,6 +2266,14 @@ __all__ = [
     "ByoSourceKind",
     "ByoStatusResponse",
     "CanvasSandboxRef",
+    "ChangeCorrelationKey",
+    "ChangeCorrelationKeyKind",
+    "ChangeIntent",
+    "ChangeIntentSource",
+    "ChangeLink",
+    "ChangeLinkKind",
+    "ChangePhase",
+    "ChangeRepository",
     "ChatAttachment",
     "ChatAttachmentReference",
     "ChatLineRun",
@@ -2279,17 +2385,30 @@ __all__ = [
     "EnvironmentVariableInputPlacement",
     "ErrorCode",
     "ErrorResponse",
+    "EventActor",
+    "EventDeclaration",
+    "EventMatchInput",
+    "EventMatchOutput",
+    "EventProvenance",
+    "EventSignalInput",
+    "EventSignalInputDelivery",
+    "EventSignalOutput",
+    "EventSignalOutputDelivery",
     "EventTriggerSectionInput",
-    "EventTriggerSectionInputEvent",
     "EventTriggerSectionOutput",
-    "EventTriggerSectionOutputEvent",
+    "EventWaitSummary",
+    "EventWaitSummaryStatus",
     "ExecRequest",
     "ExecResponse",
     "ExecResult",
     "ExecResultResponse",
     "ExecStep",
+    "ExternalEventActor",
+    "ExternalEventActorKind",
+    "ExternalEventActorType",
     "FacetsResponse",
     "FactoryAgentTurnResponse",
+    "FactoryChangeState",
     "FactoryFailureCode",
     "FactoryFailureDomain",
     "FactoryMetricsResponse",
@@ -2437,19 +2556,23 @@ __all__ = [
     "IntegrationTriggerSectionOutputSelector_Sentry",
     "IntegrationTriggerSectionOutputSelector_Slack",
     "IpAllowlistVerifier",
+    "IsloCloudEventOutput",
+    "IsloCloudEventOutputDatacontenttype",
+    "IsloCloudEventOutputSpecversion",
     "IsloErrorCode",
     "IsloKnowledgeItemExternalRef",
     "IsloKnowledgeItemExternalRefKind",
     "JiraExternalRef",
     "JiraForgeConnectResponse",
+    "JiraGeneratedCodeResponse",
     "JiraInstallationState",
-    "JiraPairCodeRequest",
     "JiraPairCodeState",
-    "JiraPairPreviewResponse",
+    "JiraPendingRequest",
     "JiraSiteDisconnectResponse",
     "JiraSiteResponse",
     "JiraSiteSelector",
     "JiraSiteSelectorKind",
+    "JiraTenantPairPreviewResponse",
     "JobDeployRequest",
     "JobListItem",
     "JobManifestInput",
@@ -2584,6 +2707,7 @@ __all__ = [
     "LineManifestInputTransitionsItem",
     "LineManifestInputTransitionsItem_Agentic",
     "LineManifestInputTransitionsItem_Conditional",
+    "LineManifestInputTransitionsItem_Wait",
     "LineManifestInputTrigger",
     "LineManifestInputTrigger_Event",
     "LineManifestInputTrigger_IntegrationTrigger",
@@ -2601,6 +2725,7 @@ __all__ = [
     "LineManifestOutputTransitionsItem",
     "LineManifestOutputTransitionsItem_Agentic",
     "LineManifestOutputTransitionsItem_Conditional",
+    "LineManifestOutputTransitionsItem_Wait",
     "LineManifestOutputTrigger",
     "LineManifestOutputTrigger_Event",
     "LineManifestOutputTrigger_IntegrationTrigger",
@@ -2626,6 +2751,7 @@ __all__ = [
     "LineRunActorType",
     "LineRunAskRequest",
     "LineRunControlRequest",
+    "LineRunControlRequestOutcome",
     "LineRunConversation",
     "LineRunConversationComposer",
     "LineRunConversationComposer_AwaitingAnswer",
@@ -2647,6 +2773,8 @@ __all__ = [
     "LineRunDebugStage",
     "LineRunDebugStep",
     "LineRunDetail",
+    "LineRunDetailAttention",
+    "LineRunError",
     "LineRunFailure",
     "LineRunFailureSummary",
     "LineRunMessageAccepted",
@@ -2668,6 +2796,7 @@ __all__ = [
     "LineRunStopActor",
     "LineRunStopActorKind",
     "LineRunSummary",
+    "LineRunSummaryAttention",
     "LineRunVersionResponse",
     "LineScheduleResponse",
     "LineScheduleUpdate",
@@ -2745,7 +2874,7 @@ __all__ = [
     "ListPageTemplateListItem",
     "ListPageTriggerCatalogItem",
     "ListPageUserIdentifierResponse",
-    "ListPageViewResponse",
+    "ListPageViewListItem",
     "ListSessionsResponse",
     "LiteralBinding",
     "MachineActivity",
@@ -3028,8 +3157,24 @@ __all__ = [
     "ViewContent",
     "ViewContract",
     "ViewContractContract",
+    "ViewListItem",
+    "ViewPinResponse",
     "ViewReceipt",
     "ViewResponse",
+    "WaitTransitionInput",
+    "WaitTransitionInputParamsValue",
+    "WaitTransitionInputParamsValue_Failure",
+    "WaitTransitionInputParamsValue_Input",
+    "WaitTransitionInputParamsValue_Literal",
+    "WaitTransitionInputParamsValue_Output",
+    "WaitTransitionInputTimeout",
+    "WaitTransitionOutput",
+    "WaitTransitionOutputParamsValue",
+    "WaitTransitionOutputParamsValue_Failure",
+    "WaitTransitionOutputParamsValue_Input",
+    "WaitTransitionOutputParamsValue_Literal",
+    "WaitTransitionOutputParamsValue_Output",
+    "WaitTransitionOutputTimeout",
     "WaitingMachine",
     "WaitingMachinePublishedLevel",
     "WaitingMachineReason",
