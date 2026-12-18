@@ -7,6 +7,8 @@ from importlib import import_module
 
 if typing.TYPE_CHECKING:
     from .types import (
+        EventTypeCatalog,
+        EventTypeDetails,
         AgentChatHistoryItem,
         AgentChatInputsResponse,
         AgentMcp,
@@ -1004,6 +1006,7 @@ if typing.TYPE_CHECKING:
         container_registries,
         credits,
         environments,
+        event_types,
         factories,
         factory,
         gateway_profiles,
@@ -1114,6 +1117,8 @@ if typing.TYPE_CHECKING:
     from .version import __version__
     from .views import RequestViewApiResponse, ViewApiRequestMethod
 _dynamic_imports: typing.Dict[str, str] = {
+    "EventTypeCatalog": ".types",
+    "EventTypeDetails": ".types",
     "AgentChatHistoryItem": ".types",
     "AgentChatInputsResponse": ".types",
     "AgentMcp": ".types",
@@ -2193,6 +2198,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "container_registries": ".container_registries",
     "credits": ".credits",
     "environments": ".environments",
+    "event_types": ".event_types",
     "factories": ".factories",
     "factory": ".factory",
     "gateway_profiles": ".gateway_profiles",
@@ -2235,6 +2241,8 @@ def __dir__():
 
 
 __all__ = [
+    "EventTypeCatalog",
+    "EventTypeDetails",
     "AgentChatHistoryItem",
     "AgentChatInputsResponse",
     "AgentMcp",
@@ -3314,6 +3322,7 @@ __all__ = [
     "container_registries",
     "credits",
     "environments",
+    "event_types",
     "factories",
     "factory",
     "gateway_profiles",

@@ -6,6 +6,8 @@ import typing
 from importlib import import_module
 
 if typing.TYPE_CHECKING:
+    from .event_type_catalog import EventTypeCatalog
+    from .event_type_details import EventTypeDetails
     from .agent_chat_history_item import AgentChatHistoryItem
     from .agent_chat_inputs_response import AgentChatInputsResponse
     from .agent_mcp import AgentMcp
@@ -1067,6 +1069,8 @@ if typing.TYPE_CHECKING:
     from .window_limit_reset import WindowLimitReset
     from .working import Working
 _dynamic_imports: typing.Dict[str, str] = {
+    "EventTypeCatalog": ".event_type_catalog",
+    "EventTypeDetails": ".event_type_details",
     "AgentChatHistoryItem": ".agent_chat_history_item",
     "AgentChatInputsResponse": ".agent_chat_inputs_response",
     "AgentMcp": ".agent_mcp",
@@ -2068,6 +2072,8 @@ def __dir__():
 
 
 __all__ = [
+    "EventTypeCatalog",
+    "EventTypeDetails",
     "AgentChatHistoryItem",
     "AgentChatInputsResponse",
     "AgentMcp",
