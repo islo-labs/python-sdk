@@ -11,6 +11,7 @@ from .core.logging import LogConfig, Logger
 from .environment import IsloEnvironment
 
 if typing.TYPE_CHECKING:
+    from .event_types.client import AsyncEventTypesClient, EventTypesClient
     from .agents.client import AgentsClient, AsyncAgentsClient
     from .byo.client import AsyncByoClient, ByoClient
     from .cloud_roles.client import AsyncCloudRolesClient, CloudRolesClient
@@ -123,6 +124,7 @@ class BaseIslo:
         self._container_registries: typing.Optional[ContainerRegistriesClient] = None
         self._credits: typing.Optional[CreditsClient] = None
         self._environments: typing.Optional[EnvironmentsClient] = None
+        self._event_types: typing.Optional[EventTypesClient] = None
         self._factories: typing.Optional[FactoriesClient] = None
         self._agents: typing.Optional[AgentsClient] = None
         self._machines: typing.Optional[MachinesClient] = None
@@ -181,6 +183,14 @@ class BaseIslo:
 
             self._credits = CreditsClient(client_wrapper=self._client_wrapper)
         return self._credits
+
+    @property
+    def event_types(self):
+        if self._event_types is None:
+            from .event_types.client import EventTypesClient  # noqa: E402
+
+            self._event_types = EventTypesClient(client_wrapper=self._client_wrapper)
+        return self._event_types
 
     @property
     def environments(self):
@@ -442,6 +452,7 @@ class AsyncBaseIslo:
         self._container_registries: typing.Optional[AsyncContainerRegistriesClient] = None
         self._credits: typing.Optional[AsyncCreditsClient] = None
         self._environments: typing.Optional[AsyncEnvironmentsClient] = None
+        self._event_types: typing.Optional[AsyncEventTypesClient] = None
         self._factories: typing.Optional[AsyncFactoriesClient] = None
         self._agents: typing.Optional[AsyncAgentsClient] = None
         self._machines: typing.Optional[AsyncMachinesClient] = None
@@ -500,6 +511,14 @@ class AsyncBaseIslo:
 
             self._credits = AsyncCreditsClient(client_wrapper=self._client_wrapper)
         return self._credits
+
+    @property
+    def event_types(self):
+        if self._event_types is None:
+            from .event_types.client import AsyncEventTypesClient  # noqa: E402
+
+            self._event_types = AsyncEventTypesClient(client_wrapper=self._client_wrapper)
+        return self._event_types
 
     @property
     def environments(self):
