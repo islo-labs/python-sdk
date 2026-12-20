@@ -96,6 +96,7 @@ class TestIsloClient:
             "container_registries",
             "credits",
             "environments",
+            "event_types",
             "factories",
             "factory",
             "gateway_profiles",
